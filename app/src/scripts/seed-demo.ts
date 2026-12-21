@@ -3,7 +3,7 @@
  * something to show. Company names, brands and images are placeholders: replace them in the admin.
  *
  *   pnpm seed:demo           seeds only if the content collections are empty
- *   pnpm seed:demo --force   deletes ALL pages, posts, products, services, projects, partners,
+ *   pnpm seed:demo:force     deletes ALL pages, posts, products, services, projects, partners,
  *                            categories and media first, then seeds
  */
 import config from '@payload-config'
@@ -23,6 +23,7 @@ const contentCollections: CollectionSlug[] = [
   'product-categories',
   'project-categories',
   'categories',
+  'forms',
   'media',
 ]
 
@@ -68,14 +69,15 @@ const main = async () => {
   const payload = await getPayload({ config })
   // Demo data skips fields that hooks fill in (slug, publishedAt), so keep the call loosely typed
   const create = (args: Record<string, unknown>) => payload.create(args as any) as Promise<any>
-  const force = process.argv.includes('--force')
+  // `payload run` does not forward CLI flags, so --force is passed as SEED_FORCE=1 (pnpm seed:demo:force)
+  const force = process.env.SEED_FORCE === '1' || process.argv.includes('--force')
 
   const counts = await Promise.all(
     contentCollections.map(async (c) => (await payload.count({ collection: c })).totalDocs),
   )
   const existing = counts.reduce((a, b) => a + b, 0)
   if (existing > 0 && !force) {
-    console.log(`The database already has ${existing} content documents. Run with --force to replace them.`)
+    console.log(`The database already has ${existing} content documents. Run pnpm seed:demo:force to replace them.`)
     process.exit(1)
   }
   if (force) {
@@ -379,6 +381,110 @@ const main = async () => {
     ...ctx,
   })
 
+  // ---------- Contact forms (one per language, since form labels are not localized) ----------
+  console.log('Creating contact forms and inner pages...')
+  const quoteForm = async (lang: 'vi' | 'en') => {
+    const vi = lang === 'vi'
+    return create({
+      collection: 'forms',
+      data: {
+        title: vi ? 'Yêu cầu tư vấn / báo giá (VI)' : 'Quote request (EN)',
+        submitButtonLabel: vi ? 'Gửi yêu cầu' : 'Send request',
+        confirmationType: 'message',
+        confirmationMessage: richText(
+          h('h3', vi ? 'Đã gửi yêu cầu' : 'Request sent'),
+          p(vi ? 'Cảm ơn bạn. Kỹ sư của chúng tôi sẽ liên hệ lại trong giờ làm việc.' : 'Thank you. One of our engineers will get back to you during working hours.'),
+        ),
+        fields: [
+          { blockType: 'text', name: 'fullName', label: vi ? 'Họ và tên' : 'Full name', required: true, width: 50 },
+          { blockType: 'text', name: 'company', label: vi ? 'Công ty' : 'Company', width: 50 },
+          { blockType: 'text', name: 'phone', label: vi ? 'Số điện thoại' : 'Phone', required: true, width: 50 },
+          { blockType: 'email', name: 'email', label: 'Email', required: true, width: 50 },
+          { blockType: 'textarea', name: 'message', label: vi ? 'Nội dung cần tư vấn' : 'How can we help?', required: true },
+        ],
+      },
+      ...ctx,
+    })
+  }
+  const formVi = await quoteForm('vi')
+  const formEn = await quoteForm('en')
+
+  // ---------- About page ----------
+  const aboutLayout = (lang: 'vi' | 'en') => {
+    const vi = lang === 'vi'
+    return [
+      {
+        blockType: 'content',
+        columns: [
+          {
+            size: 'twoThirds',
+            richText: richText(
+              h('h2', vi ? 'Chúng tôi là ai' : 'Who we are'),
+              p(vi
+                ? 'Nội dung giới thiệu mẫu. Thay bằng câu chuyện thật của công ty: lĩnh vực, năng lực, đội ngũ và cam kết với khách hàng.'
+                : 'Sample introduction. Replace it with the company story: what you do, your capabilities, your team and your commitment to clients.'),
+            ),
+          },
+        ],
+      },
+      { blockType: 'keyFigures', title: '' },
+      {
+        blockType: 'timeline',
+        title: vi ? 'Quá trình phát triển' : 'Our history',
+        items: [
+          { year: '2005', title: vi ? 'Thành lập (mốc mẫu)' : 'Founded (sample)', text: vi ? 'Mô tả mốc mẫu.' : 'Sample milestone.' },
+          { year: '2012', title: vi ? 'Trở thành nhà phân phối chính thức (mốc mẫu)' : 'Became an official distributor (sample)' },
+          { year: '2018', title: vi ? 'Ra mắt dịch vụ quan trắc tự động (mốc mẫu)' : 'Launched automated monitoring (sample)' },
+          { year: '2024', title: vi ? 'Mở văn phòng phía Nam (mốc mẫu)' : 'Opened a southern office (sample)' },
+        ],
+      },
+      {
+        blockType: 'partnersStrip',
+        title: vi ? 'Hãng chúng tôi phân phối' : 'Brands we distribute',
+        onlyDistributors: true,
+      },
+    ]
+  }
+  const about = await create({
+    collection: 'pages',
+    locale: 'vi',
+    data: { title: 'Giới thiệu', slug: 'about', _status: 'published', hero: { type: 'none' }, layout: aboutLayout('vi') },
+    ...ctx,
+  })
+  await payload.update({
+    collection: 'pages',
+    id: about.id,
+    locale: 'en',
+    data: { title: 'About us', hero: { type: 'none' }, layout: aboutLayout('en') as any },
+    ...ctx,
+  })
+
+  // ---------- Contact page ----------
+  const contactLayout = (lang: 'vi' | 'en') => [
+    {
+      blockType: 'contactInfo',
+      title: lang === 'vi' ? 'Gửi yêu cầu cho chúng tôi' : 'Send us a request',
+      intro:
+        lang === 'vi'
+          ? 'Cho chúng tôi biết loại công trình và thông số cần đo, chúng tôi sẽ đề xuất thiết bị và báo giá.'
+          : 'Tell us about the structure and what needs measuring, and we will propose equipment and a quote.',
+      form: lang === 'vi' ? formVi.id : formEn.id,
+    },
+  ]
+  const contact = await create({
+    collection: 'pages',
+    locale: 'vi',
+    data: { title: 'Liên hệ', slug: 'contact', _status: 'published', hero: { type: 'none' }, layout: contactLayout('vi') },
+    ...ctx,
+  })
+  await payload.update({
+    collection: 'pages',
+    id: contact.id,
+    locale: 'en',
+    data: { title: 'Contact', hero: { type: 'none' }, layout: contactLayout('en') as any },
+    ...ctx,
+  })
+
   // ---------- Globals ----------
   console.log('Updating site settings and menus...')
   await payload.updateGlobal({
@@ -393,7 +499,14 @@ const main = async () => {
       hotlines: [{ label: 'Kinh doanh', number: '0900 000 000' }, { label: 'Kỹ thuật', number: '0900 000 001' }],
       email: 'info@example.com',
       zaloPhone: '0900000000',
-      offices: [{ name: 'Văn phòng Hà Nội', address: 'Số 1 Đường Mẫu, Quận Mẫu, Hà Nội', mapUrl: 'https://maps.google.com' }],
+      offices: [
+        {
+          name: 'Văn phòng Hà Nội',
+          address: 'Số 1 Đường Mẫu, Quận Mẫu, Hà Nội',
+          mapUrl: 'https://maps.google.com/?q=Hanoi',
+          mapEmbedUrl: 'https://www.google.com/maps?q=Hanoi&output=embed',
+        },
+      ],
       workingHours: [{ days: 'Thứ 2 – Thứ 6', hours: '8:00 – 17:30' }, { days: 'Thứ 7', hours: '8:00 – 12:00' }],
       socials: [
         { platform: 'facebook', url: 'https://facebook.com' },

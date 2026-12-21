@@ -13,6 +13,9 @@ import { ProductTabsBlock } from '@/blocks/ProductTabs/Component'
 import { FeaturedProjectsBlock } from '@/blocks/FeaturedProjects/Component'
 import { LatestPostsBlock } from '@/blocks/LatestPosts/Component'
 import { PartnersStripBlock } from '@/blocks/PartnersStrip/Component'
+import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
+import { TimelineBlock } from '@/blocks/Timeline/Component'
+import { KeyFiguresBlock } from '@/blocks/KeyFigures/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -25,6 +28,9 @@ const blockComponents = {
   featuredProjects: FeaturedProjectsBlock,
   latestPosts: LatestPostsBlock,
   partnersStrip: PartnersStripBlock,
+  contactInfo: ContactInfoBlock,
+  timeline: TimelineBlock,
+  keyFigures: KeyFiguresBlock,
 }
 
 /** Section blocks that manage their own full-width background and spacing */
@@ -34,6 +40,9 @@ const fullBleedBlocks = new Set<string>([
   'featuredProjects',
   'latestPosts',
   'partnersStrip',
+  'contactInfo',
+  'timeline',
+  'keyFigures',
   'cta',
 ])
 

@@ -13,6 +13,8 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { defaultLocale, isLocale, type Locale } from '@/i18n/config'
+import { PageHeader } from '@/components/PageHeader'
+import { getDictionary } from '@/i18n/dictionary'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -71,14 +73,21 @@ export default async function Page({ params: paramsPromise }: Args) {
   const { hero, layout } = page
 
   return (
-    <article className={hero?.type === 'home' ? '' : 'pt-16 pb-24'}>
+    <article className={['home', 'none'].includes(hero?.type || 'none') ? '' : 'pt-16 pb-24'}>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound locale={locale} url={url} />
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} locale={locale} />
+      {hero?.type === 'none' || !hero?.type ? (
+        <PageHeader
+          crumbs={[{ label: getDictionary(locale).home, href: '/' }, { label: page.title }]}
+          title={page.title}
+        />
+      ) : (
+        <RenderHero {...hero} locale={locale} />
+      )}
       <RenderBlocks blocks={layout} locale={locale} />
     </article>
   )

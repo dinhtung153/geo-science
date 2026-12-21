@@ -12,6 +12,9 @@ import { ProductTabs } from '../../blocks/ProductTabs/config'
 import { FeaturedProjects } from '../../blocks/FeaturedProjects/config'
 import { LatestPosts } from '../../blocks/LatestPosts/config'
 import { PartnersStrip } from '../../blocks/PartnersStrip/config'
+import { ContactInfo } from '../../blocks/ContactInfo/config'
+import { Timeline } from '../../blocks/Timeline/config'
+import { KeyFigures } from '../../blocks/KeyFigures/config'
 import { hero } from '@/heros/config'
 import { slug } from '@/fields/slug'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -90,6 +93,9 @@ export const Pages: CollectionConfig<'pages'> = {
                 FeaturedProjects,
                 LatestPosts,
                 PartnersStrip,
+                ContactInfo,
+                Timeline,
+                KeyFigures,
                 CallToAction,
                 Content,
                 MediaBlock,

@@ -15,7 +15,8 @@ import { notFound } from 'next/navigation'
 
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
-import { isLocale, locales } from '@/i18n/config'
+import { defaultLocale, isLocale, locales } from '@/i18n/config'
+import { getCachedGlobal } from '@/utilities/getGlobals'
 
 type Args = {
   children: React.ReactNode
@@ -70,11 +71,16 @@ export default async function RootLayout({ children, params }: Args) {
   )
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getServerSideURL()),
-  openGraph: mergeOpenGraph(),
-  twitter: {
-    card: 'summary_large_image',
-    creator: '@payloadcms',
-  },
+export async function generateMetadata({ params }: Omit<Args, 'children'>): Promise<Metadata> {
+  const { locale } = await params
+  const settings = await getCachedGlobal('site-settings', 0, isLocale(locale) ? locale : defaultLocale)()
+  const siteName = settings.shortName || settings.companyName || ''
+
+  return {
+    metadataBase: new URL(getServerSideURL()),
+    title: { default: settings.companyName || siteName, template: siteName ? `%s | ${siteName}` : '%s' },
+    description: settings.description || undefined,
+    openGraph: mergeOpenGraph({ siteName }),
+    twitter: { card: 'summary_large_image' },
+  }
 }

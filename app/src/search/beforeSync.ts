@@ -5,7 +5,13 @@ export const beforeSyncWithSearch: BeforeSync = async ({ req, originalDoc, searc
     doc: { relationTo: collection },
   } = searchDoc
 
-  const { slug, id, categories, title, meta } = originalDoc
+  const { slug, id, categories, title, meta, excerpt, images, coverImage, image, heroImage } = originalDoc
+
+  // Products, services and projects have no SEO image/description filled in by default:
+  // fall back to their own main image and short description
+  const fallbackImage = meta?.image || images?.[0] || coverImage || image || heroImage
+  const idOf = (value: unknown) =>
+    value && typeof value === 'object' && 'id' in value ? (value as { id: number }).id : value
 
   const modifiedDoc: DocToSync = {
     ...searchDoc,
@@ -13,8 +19,8 @@ export const beforeSyncWithSearch: BeforeSync = async ({ req, originalDoc, searc
     meta: {
       ...meta,
       title: meta?.title || title,
-      image: meta?.image?.id || meta?.image,
-      description: meta?.description,
+      image: idOf(fallbackImage),
+      description: meta?.description || excerpt,
     },
     categories: [],
   }

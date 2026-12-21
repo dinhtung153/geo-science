@@ -28,9 +28,8 @@ export const generateMeta = async (args: {
 
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+  // The site name suffix comes from the root layout's title template
+  const title = doc?.meta?.title || doc?.title || undefined
 
   return {
     description: doc?.meta?.description,

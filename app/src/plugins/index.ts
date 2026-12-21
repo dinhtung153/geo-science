@@ -16,7 +16,7 @@ import { collectionRoutes, getDocPath, type RoutedCollection } from '@/utilities
 import { localizePath, defaultLocale, isLocale } from '@/i18n/config'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+  return doc?.title || ''
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc, collectionSlug, locale }) => {
@@ -85,7 +85,7 @@ export const plugins: Plugin[] = [
     },
   }),
   searchPlugin({
-    collections: ['posts'],
+    collections: ['posts', 'products', 'services', 'projects'],
     localize: true,
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {

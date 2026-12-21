@@ -6,8 +6,11 @@ import { useDebounce } from '@/utilities/useDebounce'
 import { useRouter } from 'next/navigation'
 import { useLocale } from '@/i18n/useLocale'
 
-export const Search: React.FC<{ placeholder?: string }> = ({ placeholder = 'Search' }) => {
-  const [value, setValue] = useState('')
+export const Search: React.FC<{ placeholder?: string; defaultValue?: string }> = ({
+  placeholder = 'Search',
+  defaultValue = '',
+}) => {
+  const [value, setValue] = useState(defaultValue)
   const router = useRouter()
   const locale = useLocale()
 
@@ -31,6 +34,7 @@ export const Search: React.FC<{ placeholder?: string }> = ({ placeholder = 'Sear
         </Label>
         <Input
           id="search"
+          defaultValue={defaultValue}
           onChange={(event) => {
             setValue(event.target.value)
           }}

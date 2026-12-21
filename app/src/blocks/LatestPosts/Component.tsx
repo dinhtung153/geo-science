@@ -8,15 +8,7 @@ import type { Locale } from '@/i18n/config'
 import Link from '@/components/LocaleLink'
 import { Media } from '@/components/Media'
 import { SectionHeader } from '@/components/SectionHeader'
-
-const formatDate = (iso: string | null | undefined, locale: Locale) =>
-  iso
-    ? new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-GB', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      }).format(new Date(iso))
-    : null
+import { formatDate } from '@/utilities/formatDate'
 
 export const LatestPostsBlock: React.FC<Props & { locale?: Locale }> = async ({
   title,

@@ -312,3 +312,18 @@ html[data-theme='light'] {
   color: rgb(255 255 255 / 0.85);
   line-height: 1.6;
 }
+
+/* Headings inside CMS rich text use the display face */
+.prose :where(h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.prose :where(h2) {
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+.prose :where(h3) {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
