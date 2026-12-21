@@ -2,10 +2,14 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
-import { slugField } from 'payload'
+import { slug } from '@/fields/slug'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  labels: {
+    singular: { vi: 'Danh mục tin tức', en: 'Post category' },
+    plural: { vi: 'Danh mục tin tức', en: 'Post categories' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -13,6 +17,7 @@ export const Categories: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: { vi: 'Tin tức', en: 'News' },
     useAsTitle: 'title',
   },
   fields: [
@@ -22,7 +27,7 @@ export const Categories: CollectionConfig = {
       localized: true,
       required: true,
     },
-    slugField({
+    slug({
       position: undefined,
     }),
   ],

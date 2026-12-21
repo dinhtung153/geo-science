@@ -9,6 +9,12 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
+import { Products } from './collections/Products'
+import { ProductCategories } from './collections/ProductCategories'
+import { Services } from './collections/Services'
+import { Projects } from './collections/Projects'
+import { ProjectCategories } from './collections/ProjectCategories'
+import { Partners } from './collections/Partners'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
@@ -79,7 +85,19 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [
+    Pages,
+    Products,
+    ProductCategories,
+    Services,
+    Projects,
+    ProjectCategories,
+    Posts,
+    Categories,
+    Partners,
+    Media,
+    Users,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins,

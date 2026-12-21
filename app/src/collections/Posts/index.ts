@@ -25,10 +25,14 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
-import { slugField } from 'payload'
+import { slug } from '@/fields/slug'
 
 export const Posts: CollectionConfig<'posts'> = {
   slug: 'posts',
+  labels: {
+    singular: { vi: 'Tin tức', en: 'Post' },
+    plural: { vi: 'Tin tức', en: 'Posts' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -48,6 +52,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
   },
   admin: {
+    group: { vi: 'Tin tức', en: 'News' },
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -217,7 +222,7 @@ export const Posts: CollectionConfig<'posts'> = {
         },
       ],
     },
-    slugField(),
+    slug(),
   ],
   hooks: {
     afterChange: [revalidatePost],

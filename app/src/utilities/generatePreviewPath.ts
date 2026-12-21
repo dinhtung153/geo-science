@@ -2,10 +2,9 @@ import { PreviewSearchParams } from '@/app/(frontend)/next/preview/route'
 import { PayloadRequest, CollectionSlug } from 'payload'
 import { defaultLocale, isLocale } from '@/i18n/config'
 
-const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
-  posts: '/posts',
-  pages: '',
-}
+import { collectionRoutes } from './routes'
+
+const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = collectionRoutes
 
 type Props = {
   collection: keyof typeof collectionPrefixMap

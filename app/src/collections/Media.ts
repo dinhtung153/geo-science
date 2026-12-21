@@ -16,6 +16,13 @@ const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: { vi: 'Tệp media', en: 'Media' },
+    plural: { vi: 'Thư viện media', en: 'Media' },
+  },
+  admin: {
+    group: { vi: 'Nội dung', en: 'Content' },
+  },
   folders: true,
   access: {
     create: authenticated,

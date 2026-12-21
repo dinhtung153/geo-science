@@ -12,20 +12,24 @@ import { beforeSyncWithSearch } from '@/search/beforeSync'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
+import { collectionRoutes, getDocPath, type RoutedCollection } from '@/utilities/routes'
+import { localizePath, defaultLocale, isLocale } from '@/i18n/config'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
 }
 
-const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
+const generateURL: GenerateURL<Post | Page> = ({ doc, collectionSlug, locale }) => {
   const url = getServerSideURL()
+  if (!doc?.slug || !collectionSlug || !(collectionSlug in collectionRoutes)) return url
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  const path = getDocPath(collectionSlug as RoutedCollection, doc.slug)
+  return `${url}${localizePath(path, isLocale(locale) ? locale : defaultLocale)}`
 }
 
 export const plugins: Plugin[] = [
   redirectsPlugin({
-    collections: ['pages', 'posts'],
+    collections: ['pages', 'posts', 'products', 'services', 'projects'],
     overrides: {
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {
@@ -47,7 +51,7 @@ export const plugins: Plugin[] = [
     },
   }),
   nestedDocsPlugin({
-    collections: ['categories'],
+    collections: ['categories', 'product-categories'],
     generateURL: (docs) => docs.reduce((url, doc) => `${url}/${doc.slug}`, ''),
   }),
   seoPlugin({

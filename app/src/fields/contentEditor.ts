@@ -1,0 +1,23 @@
+import {
+  BlocksFeature,
+  FixedToolbarFeature,
+  HeadingFeature,
+  HorizontalRuleFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
+} from '@payloadcms/richtext-lexical'
+
+import { Banner } from '../blocks/Banner/config'
+import { MediaBlock } from '../blocks/MediaBlock/config'
+
+/** Rich text editor for long-form content (products, services, projects) */
+export const contentEditor = lexicalEditor({
+  features: ({ rootFeatures }) => [
+    ...rootFeatures,
+    HeadingFeature({ enabledHeadingSizes: ['h2', 'h3', 'h4'] }),
+    BlocksFeature({ blocks: [Banner, MediaBlock] }),
+    FixedToolbarFeature(),
+    InlineToolbarFeature(),
+    HorizontalRuleFeature(),
+  ],
+})

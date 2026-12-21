@@ -3,7 +3,8 @@ import { cn } from '@/utilities/ui'
 import Link from '@/components/LocaleLink'
 import React from 'react'
 
-import type { Page, Post } from '@/payload-types'
+import type { Page, Post, Product, Project, Service } from '@/payload-types'
+import { getDocPath, type RoutedCollection } from '@/utilities/routes'
 
 type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
@@ -12,8 +13,8 @@ type CMSLinkType = {
   label?: string | null
   newTab?: boolean | null
   reference?: {
-    relationTo: 'pages' | 'posts'
-    value: Page | Post | string | number
+    relationTo: RoutedCollection
+    value: Page | Post | Product | Service | Project | string | number
   } | null
   size?: ButtonProps['size'] | null
   type?: 'custom' | 'reference' | null
@@ -35,9 +36,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   const href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
-      ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
-          reference.value.slug
-        }`
+      ? getDocPath(reference.relationTo, reference.value.slug)
       : url
 
   if (!href) return null
