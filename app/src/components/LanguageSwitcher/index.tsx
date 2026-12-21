@@ -1,5 +1,4 @@
 'use client'
-import NextLink from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import React from 'react'
 
@@ -12,7 +11,12 @@ const labels: Record<Locale, { short: string; full: string }> = {
   en: { short: 'EN', full: 'English' },
 }
 
-/** Links to the current page in each locale, keeping the path and query string */
+/**
+ * Links to the current page in each locale, keeping the path and query string.
+ * Plain <a> on purpose: each locale has its own root layout (<html lang>), so switching
+ * must be a full page load. A client-side <Link> would re-render <head> in the browser,
+ * which re-inserts the theme script and triggers React's "script tag" error.
+ */
 export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }) => {
   const current = useLocale()
   const pathname = usePathname()
@@ -24,7 +28,7 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }
       {locales.map((locale, i) => (
         <React.Fragment key={locale}>
           {i > 0 && <span className="text-muted-foreground">|</span>}
-          <NextLink
+          <a
             aria-current={locale === current ? 'true' : undefined}
             className={cn(
               'px-1 hover:underline',
@@ -36,7 +40,7 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }
             title={labels[locale].full}
           >
             {labels[locale].short}
-          </NextLink>
+          </a>
         </React.Fragment>
       ))}
     </div>
