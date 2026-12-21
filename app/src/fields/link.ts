@@ -4,13 +4,16 @@ import deepMerge from '@/utilities/deepMerge'
 
 export type LinkAppearances = 'default' | 'outline'
 
-export const appearanceOptions: Record<LinkAppearances, { label: string; value: string }> = {
+export const appearanceOptions: Record<
+  LinkAppearances,
+  { label: { vi: string; en: string }; value: string }
+> = {
   default: {
-    label: 'Default',
+    label: { vi: 'Mặc định', en: 'Default' },
     value: 'default',
   },
   outline: {
-    label: 'Outline',
+    label: { vi: 'Viền', en: 'Outline' },
     value: 'outline',
   },
 }
@@ -42,11 +45,11 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
             defaultValue: 'reference',
             options: [
               {
-                label: 'Internal link',
+                label: { vi: 'Liên kết nội bộ', en: 'Internal link' },
                 value: 'reference',
               },
               {
-                label: 'Custom URL',
+                label: { vi: 'URL tùy chỉnh', en: 'Custom URL' },
                 value: 'custom',
               },
             ],
@@ -60,7 +63,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
               },
               width: '50%',
             },
-            label: 'Open in new tab',
+            label: { vi: 'Mở tab mới', en: 'Open in new tab' },
           },
         ],
       },
@@ -74,7 +77,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       admin: {
         condition: (_, siblingData) => siblingData?.type === 'reference',
       },
-      label: 'Document to link to',
+      label: { vi: 'Trang/nội dung liên kết tới', en: 'Document to link to' },
       relationTo: ['pages', 'posts', 'products', 'services', 'projects'],
       required: true,
     },
@@ -84,7 +87,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       admin: {
         condition: (_, siblingData) => siblingData?.type === 'custom',
       },
-      label: 'Custom URL',
+      label: { vi: 'URL tùy chỉnh', en: 'Custom URL' },
       required: true,
     },
   ]
@@ -108,7 +111,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
           admin: {
             width: '50%',
           },
-          label: 'Label',
+          label: { vi: 'Nhãn hiển thị', en: 'Label' },
           required: true,
         },
       ],
@@ -128,7 +131,7 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       name: 'appearance',
       type: 'select',
       admin: {
-        description: 'Choose how the link should be rendered.',
+        description: { vi: 'Kiểu hiển thị của liên kết', en: 'Choose how the link should be rendered.' },
       },
       defaultValue: 'default',
       options: appearanceOptionsToUse,

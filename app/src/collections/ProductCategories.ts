@@ -3,6 +3,10 @@ import { slug } from '@/fields/slug'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import {
+  revalidateNavigationAfterChange,
+  revalidateNavigationAfterDelete,
+} from '../hooks/revalidateNavigation'
 
 /** Product categories, nested (e.g. "Geotechnical monitoring" > "Piezometers") via the nested-docs plugin */
 export const ProductCategories: CollectionConfig = {
@@ -52,4 +56,8 @@ export const ProductCategories: CollectionConfig = {
     },
     slug({ position: undefined }),
   ],
+  hooks: {
+    afterChange: [revalidateNavigationAfterChange],
+    afterDelete: [revalidateNavigationAfterDelete],
+  },
 }

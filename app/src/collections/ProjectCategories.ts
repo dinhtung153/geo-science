@@ -3,6 +3,10 @@ import { slug } from '@/fields/slug'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import {
+  revalidateNavigationAfterChange,
+  revalidateNavigationAfterDelete,
+} from '../hooks/revalidateNavigation'
 
 /** Project types, e.g. bridges, tunnels, dams, metro */
 export const ProjectCategories: CollectionConfig = {
@@ -39,4 +43,8 @@ export const ProjectCategories: CollectionConfig = {
     },
     slug({ position: undefined }),
   ],
+  hooks: {
+    afterChange: [revalidateNavigationAfterChange],
+    afterDelete: [revalidateNavigationAfterDelete],
+  },
 }

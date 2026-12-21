@@ -15,6 +15,8 @@ export const createRevalidateHooks = <T extends ContentDoc>(routePrefix: string)
     const paths = [routePrefix, ...(slug ? [`${routePrefix}/${slug}`] : [])]
     paths.flatMap(allLocalizedPaths).forEach((path) => revalidatePath(path))
     revalidateTag('content-sitemap', 'max')
+    // Titles/slugs may appear in generated menus
+    revalidateTag('navigation', 'max')
   }
 
   const afterChange: CollectionAfterChangeHook<T> = ({ doc, previousDoc, req }) => {

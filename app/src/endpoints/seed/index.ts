@@ -48,9 +48,8 @@ export const seed = async ({
     globals.map((global) =>
       payload.updateGlobal({
         slug: global,
-        data: {
-          navItems: [],
-        },
+        // header and footer both have a navItems array
+        data: { navItems: [] } as Record<string, unknown>,
         depth: 0,
         context: {
           disableRevalidate: true,

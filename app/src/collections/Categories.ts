@@ -2,6 +2,10 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import {
+  revalidateNavigationAfterChange,
+  revalidateNavigationAfterDelete,
+} from '../hooks/revalidateNavigation'
 import { slug } from '@/fields/slug'
 
 export const Categories: CollectionConfig = {
@@ -31,4 +35,8 @@ export const Categories: CollectionConfig = {
       position: undefined,
     }),
   ],
+  hooks: {
+    afterChange: [revalidateNavigationAfterChange],
+    afterDelete: [revalidateNavigationAfterDelete],
+  },
 }

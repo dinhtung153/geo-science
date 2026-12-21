@@ -1,11 +1,15 @@
-import { HeaderClient } from './Component.client'
-import { getCachedGlobal } from '@/utilities/getGlobals'
 import React from 'react'
 
 import type { Locale } from '@/i18n/config'
+import { getCachedGlobal } from '@/utilities/getGlobals'
+import { getCachedHeaderNavigation } from '@/utilities/getNavigation'
+import { HeaderClient } from './Component.client'
 
 export async function Header({ locale }: { locale: Locale }) {
-  const headerData = await getCachedGlobal('header', 1, locale)()
+  const [settings, navItems] = await Promise.all([
+    getCachedGlobal('site-settings', 1, locale)(),
+    getCachedHeaderNavigation(locale)(),
+  ])
 
-  return <HeaderClient data={headerData} />
+  return <HeaderClient navItems={navItems} settings={settings} />
 }
