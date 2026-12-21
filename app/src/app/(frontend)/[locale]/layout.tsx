@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
-import { GeistMono } from 'geist/font/mono'
-import { GeistSans } from 'geist/font/sans'
+import { Barlow_Condensed, Be_Vietnam_Pro } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -23,6 +22,20 @@ type Args = {
   params: Promise<{ locale: string }>
 }
 
+const bodyFont = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
+  display: 'swap',
+})
+
+const displayFont = Barlow_Condensed({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display-face',
+  display: 'swap',
+})
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }
@@ -34,7 +47,7 @@ export default async function RootLayout({ children, params }: Args) {
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(GeistSans.variable, GeistMono.variable)} lang={locale} suppressHydrationWarning>
+    <html className={cn(bodyFont.variable, displayFont.variable)} lang={locale} suppressHydrationWarning>
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />

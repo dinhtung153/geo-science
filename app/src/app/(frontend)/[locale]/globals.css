@@ -43,8 +43,8 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
 }
 
 @layer utilities {
@@ -87,77 +87,86 @@
 }
 
 :root {
-  --background: oklch(100% 0 0deg);
-  --foreground: oklch(14.5% 0 0deg);
-  --card: oklch(96.5% 0.005 265deg);
-  --card-foreground: oklch(14.5% 0 0deg);
-  --popover: oklch(100% 0 0deg);
-  --popover-foreground: oklch(14.5% 0 0deg);
-  --primary: oklch(20.5% 0 0deg);
-  --primary-foreground: oklch(98.5% 0 0deg);
-  --secondary: oklch(97% 0 0deg);
-  --secondary-foreground: oklch(20.5% 0 0deg);
-  --muted: oklch(97% 0 0deg);
-  --muted-foreground: oklch(55.6% 0 0deg);
-  --accent: oklch(97% 0 0deg);
-  --accent-foreground: oklch(20.5% 0 0deg);
+  /* Palette: ink #10222E, paper #F4F6F5, instrument blue #1D5C8A, signal amber #E8A317,
+     steel #5A6B74, grid #D5DDDB */
+  --ink: #10222e;
+  --paper: #f4f6f5;
+  --instrument: #1d5c8a;
+  --signal: #e8a317;
+  --steel: #5a6b74;
+  --grid: #d5dddb;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--instrument);
+  --primary-foreground: #ffffff;
+  --secondary: #e7eceb;
+  --secondary-foreground: var(--ink);
+  --muted: #e9eeed;
+  --muted-foreground: var(--steel);
+  --accent: #e3edf4;
+  --accent-foreground: var(--instrument);
   --destructive: oklch(57.7% 0.245 27.325deg);
   --destructive-foreground: oklch(57.7% 0.245 27.325deg);
-  --border: oklch(92.2% 0 0deg);
-  --input: oklch(92.2% 0 0deg);
-  --ring: oklch(70.8% 0 0deg);
-  --chart-1: oklch(64.6% 0.222 41.116deg);
-  --chart-2: oklch(60% 0.118 184.704deg);
-  --chart-3: oklch(39.8% 0.07 227.392deg);
-  --chart-4: oklch(82.8% 0.189 84.429deg);
-  --chart-5: oklch(76.9% 0.188 70.08deg);
-  --radius: 0.625rem;
-  --sidebar: oklch(98.5% 0 0deg);
-  --sidebar-foreground: oklch(14.5% 0 0deg);
-  --sidebar-primary: oklch(20.5% 0 0deg);
-  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
-  --sidebar-accent: oklch(97% 0 0deg);
-  --sidebar-accent-foreground: oklch(20.5% 0 0deg);
-  --sidebar-border: oklch(92.2% 0 0deg);
-  --sidebar-ring: oklch(70.8% 0 0deg);
+  --border: var(--grid);
+  --input: var(--grid);
+  --ring: var(--instrument);
+  --chart-1: var(--instrument);
+  --chart-2: var(--signal);
+  --chart-3: var(--steel);
+  --chart-4: #4f8a6e;
+  --chart-5: #a8b5b2;
+  --radius: 0.25rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--instrument);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--grid);
+  --sidebar-ring: var(--instrument);
   --success: oklch(78% 0.08 200deg);
   --warning: oklch(89% 0.1 75deg);
   --error: oklch(75% 0.15 25deg);
 }
 
 [data-theme='dark'] {
-  --background: oklch(14.5% 0 0deg);
-  --foreground: oklch(98.5% 0 0deg);
-  --card: oklch(17% 0 0deg);
-  --card-foreground: oklch(98.5% 0 0deg);
-  --popover: oklch(14.5% 0 0deg);
-  --popover-foreground: oklch(98.5% 0 0deg);
-  --primary: oklch(98.5% 0 0deg);
-  --primary-foreground: oklch(20.5% 0 0deg);
-  --secondary: oklch(26.9% 0 0deg);
-  --secondary-foreground: oklch(98.5% 0 0deg);
-  --muted: oklch(26.9% 0 0deg);
-  --muted-foreground: oklch(70.8% 0 0deg);
-  --accent: oklch(26.9% 0 0deg);
-  --accent-foreground: oklch(98.5% 0 0deg);
+  --background: #0c1a23;
+  --foreground: #e6ecea;
+  --card: #132835;
+  --card-foreground: #e6ecea;
+  --popover: #132835;
+  --popover-foreground: #e6ecea;
+  --primary: #6fa8d4;
+  --primary-foreground: #0c1a23;
+  --secondary: #1b3342;
+  --secondary-foreground: #e6ecea;
+  --muted: #1b3342;
+  --muted-foreground: #9fb0b7;
+  --accent: #1b3342;
+  --accent-foreground: #e6ecea;
   --destructive: oklch(39.6% 0.141 25.723deg);
   --destructive-foreground: oklch(63.7% 0.237 25.331deg);
-  --border: oklch(26.9% 0 0deg);
-  --input: oklch(26.9% 0 0deg);
-  --ring: oklch(43.9% 0 0deg);
-  --chart-1: oklch(48.8% 0.243 264.376deg);
-  --chart-2: oklch(69.6% 0.17 162.48deg);
-  --chart-3: oklch(76.9% 0.188 70.08deg);
-  --chart-4: oklch(62.7% 0.265 303.9deg);
-  --chart-5: oklch(64.5% 0.246 16.439deg);
-  --sidebar: oklch(20.5% 0 0deg);
-  --sidebar-foreground: oklch(98.5% 0 0deg);
-  --sidebar-primary: oklch(48.8% 0.243 264.376deg);
-  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
-  --sidebar-accent: oklch(26.9% 0 0deg);
-  --sidebar-accent-foreground: oklch(98.5% 0 0deg);
-  --sidebar-border: oklch(26.9% 0 0deg);
-  --sidebar-ring: oklch(43.9% 0 0deg);
+  --border: #24404f;
+  --input: #24404f;
+  --ring: #6fa8d4;
+  --chart-1: #6fa8d4;
+  --chart-2: var(--signal);
+  --chart-3: #9fb0b7;
+  --chart-4: #7fbf9f;
+  --chart-5: #4d6470;
+  --sidebar: #132835;
+  --sidebar-foreground: #e6ecea;
+  --sidebar-primary: #6fa8d4;
+  --sidebar-primary-foreground: #0c1a23;
+  --sidebar-accent: #1b3342;
+  --sidebar-accent-foreground: #e6ecea;
+  --sidebar-border: #24404f;
+  --sidebar-ring: #6fa8d4;
   --success: oklch(28% 0.1 200deg);
   --warning: oklch(35% 0.08 70deg);
   --error: oklch(45% 0.1 25deg);
@@ -203,6 +212,12 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-instrument: var(--instrument);
+  --color-signal: var(--signal);
+  --color-steel: var(--steel);
+  --color-grid: var(--grid);
 }
 
 @layer base {
@@ -211,7 +226,36 @@
   }
   body {
     @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+    font-feature-settings: 'tnum' 0;
   }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+/* Display type: condensed, tight, set solid */
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+  line-height: 1.02;
+}
+
+@utility figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
 }
 
 html {
@@ -221,4 +265,50 @@ html {
 html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
+}
+
+/* Home hero headline, set from the CMS rich text */
+.hero-copy h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+.hero-copy p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.82);
+  max-width: 34rem;
+}
+
+/* The sensor trace draws itself once on load */
+.trace-reveal {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: trace-reveal 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}
+@keyframes trace-reveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cta-copy h2,
+.cta-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.cta-copy p {
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 0.85);
+  line-height: 1.6;
 }

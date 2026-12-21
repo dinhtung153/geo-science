@@ -44,30 +44,30 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ navItems, settings }
   const brandName = settings.shortName || settings.companyName || ''
 
   return (
-    <header className="relative z-20" {...(theme ? { 'data-theme': theme } : {})}>
+    <header className="relative z-20 border-b border-border bg-card" {...(theme ? { 'data-theme': theme } : {})}>
       {/* Top bar: hotline, email, socials, language */}
-      <div className="hidden border-b border-border bg-muted/50 text-sm md:block">
+      <div className="hidden bg-ink text-sm text-white/80 md:block">
         <div className="container flex h-10 items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             {hotline && (
-              <a className="flex items-center gap-2 hover:underline" href={telHref(hotline)}>
+              <a className="flex items-center gap-2 hover:text-white" href={telHref(hotline)}>
                 <Phone className="size-4" />
                 <span>
-                  {t.hotline}: <strong>{hotline}</strong>
+                  {t.hotline}: <strong className="figures text-white">{hotline}</strong>
                 </span>
               </a>
             )}
             {settings.email && (
-              <a className="flex items-center gap-2 hover:underline" href={`mailto:${settings.email}`}>
+              <a className="flex items-center gap-2 hover:text-white" href={`mailto:${settings.email}`}>
                 <Mail className="size-4" />
                 <span>{settings.email}</span>
               </a>
             )}
           </div>
           <div className="flex items-center gap-4">
-            <SocialLinks itemClassName="bg-primary text-primary-foreground" socials={settings.socials} />
+            <SocialLinks itemClassName="text-white/80 hover:text-white" socials={settings.socials} />
             <Suspense fallback={null}>
-              <LanguageSwitcher />
+              <LanguageSwitcher className="[&_a]:text-white/70 [&_a[aria-current]]:text-white" />
             </Suspense>
           </div>
         </div>

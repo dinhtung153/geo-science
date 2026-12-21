@@ -8,6 +8,11 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { ServicesGridBlock } from '@/blocks/ServicesGrid/Component'
+import { ProductTabsBlock } from '@/blocks/ProductTabs/Component'
+import { FeaturedProjectsBlock } from '@/blocks/FeaturedProjects/Component'
+import { LatestPostsBlock } from '@/blocks/LatestPosts/Component'
+import { PartnersStripBlock } from '@/blocks/PartnersStrip/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -15,7 +20,22 @@ const blockComponents = {
   cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+  servicesGrid: ServicesGridBlock,
+  productTabs: ProductTabsBlock,
+  featuredProjects: FeaturedProjectsBlock,
+  latestPosts: LatestPostsBlock,
+  partnersStrip: PartnersStripBlock,
 }
+
+/** Section blocks that manage their own full-width background and spacing */
+const fullBleedBlocks = new Set<string>([
+  'servicesGrid',
+  'productTabs',
+  'featuredProjects',
+  'latestPosts',
+  'partnersStrip',
+  'cta',
+])
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
@@ -33,6 +53,15 @@ export const RenderBlocks: React.FC<{
 
           if (blockType && blockType in blockComponents) {
             const Block = blockComponents[blockType]
+
+            if (Block && fullBleedBlocks.has(blockType)) {
+              return (
+                <Fragment key={index}>
+                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
+                  <Block {...block} locale={locale} />
+                </Fragment>
+              )
+            }
 
             if (Block) {
               return (

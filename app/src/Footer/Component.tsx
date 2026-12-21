@@ -20,7 +20,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const brandName = settings.shortName || settings.companyName || ''
 
   return (
-    <footer className="mt-auto bg-zinc-950 text-zinc-300">
+    <footer className="mt-auto bg-ink text-white/75">
       <div className="container grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         {/* Company */}
         <div className="space-y-4 lg:col-span-1">
@@ -40,7 +40,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         {/* Link columns */}
         {(footer.columns || []).map((column, i) => (
           <div key={column.id ?? i}>
-            <h3 className="mb-4 font-semibold uppercase text-white">{column.title}</h3>
+            <h3 className="mb-4 font-display text-xl font-semibold text-white">{column.title}</h3>
             <ul className="space-y-2 text-sm">
               {(column.links || []).map(({ link }, j) => (
                 <li key={j}>
@@ -53,7 +53,7 @@ export async function Footer({ locale }: { locale: Locale }) {
 
         {/* Contact */}
         <div>
-          <h3 className="mb-4 font-semibold uppercase text-white">{t.contactInfo}</h3>
+          <h3 className="mb-4 font-display text-xl font-semibold text-white">{t.contactInfo}</h3>
           <ul className="space-y-3 text-sm">
             {(settings.offices || []).map((office, i) => (
               <li className="flex gap-2" key={office.id ?? i}>

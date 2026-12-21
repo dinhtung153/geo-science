@@ -173,7 +173,7 @@ export interface Page {
   id: number;
   title: string;
   hero: {
-    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
+    type: 'none' | 'home' | 'highImpact' | 'mediumImpact' | 'lowImpact';
     richText?: {
       root: {
         type: string;
@@ -226,8 +226,20 @@ export interface Page {
         }[]
       | null;
     media?: (number | null) | Media;
+    showStats?: boolean | null;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (
+    | ServicesGridBlock
+    | ProductTabsBlock
+    | FeaturedProjectsBlock
+    | LatestPostsBlock
+    | PartnersStripBlock
+    | CallToActionBlock
+    | ContentBlock
+    | MediaBlock
+    | ArchiveBlock
+    | FormBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -708,6 +720,96 @@ export interface ProjectCategory {
   slug: string;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesGridBlock".
+ */
+export interface ServicesGridBlock {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Leave empty to hide the link
+   */
+  seeAllLabel?: string | null;
+  /**
+   * Leave empty to use services marked "Show on the home page", in their set order
+   */
+  services?: (number | Service)[] | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'servicesGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProductTabsBlock".
+ */
+export interface ProductTabsBlock {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Leave empty to hide the link
+   */
+  seeAllLabel?: string | null;
+  /**
+   * Leave empty to use categories marked "Show as a tab on the home page". Tabs include sub-category products.
+   */
+  categories?: (number | ProductCategory)[] | null;
+  featuredFirst?: boolean | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'productTabs';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedProjectsBlock".
+ */
+export interface FeaturedProjectsBlock {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Leave empty to hide the link
+   */
+  seeAllLabel?: string | null;
+  /**
+   * Leave empty to use projects marked "Featured", newest first
+   */
+  projects?: (number | Project)[] | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featuredProjects';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestPostsBlock".
+ */
+export interface LatestPostsBlock {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Leave empty to hide the link
+   */
+  seeAllLabel?: string | null;
+  categories?: (number | Category)[] | null;
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'latestPosts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnersStripBlock".
+ */
+export interface PartnersStripBlock {
+  title?: string | null;
+  intro?: string | null;
+  onlyDistributors?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnersStrip';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1401,10 +1503,16 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
             };
         media?: T;
+        showStats?: T;
       };
   layout?:
     | T
     | {
+        servicesGrid?: T | ServicesGridBlockSelect<T>;
+        productTabs?: T | ProductTabsBlockSelect<T>;
+        featuredProjects?: T | FeaturedProjectsBlockSelect<T>;
+        latestPosts?: T | LatestPostsBlockSelect<T>;
+        partnersStrip?: T | PartnersStripBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
@@ -1424,6 +1532,70 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesGridBlock_select".
+ */
+export interface ServicesGridBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  seeAllLabel?: T;
+  services?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProductTabsBlock_select".
+ */
+export interface ProductTabsBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  seeAllLabel?: T;
+  categories?: T;
+  featuredFirst?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedProjectsBlock_select".
+ */
+export interface FeaturedProjectsBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  seeAllLabel?: T;
+  projects?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestPostsBlock_select".
+ */
+export interface LatestPostsBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  seeAllLabel?: T;
+  categories?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnersStripBlock_select".
+ */
+export interface PartnersStripBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  onlyDistributors?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

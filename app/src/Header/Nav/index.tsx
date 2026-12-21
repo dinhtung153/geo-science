@@ -47,7 +47,7 @@ export const DesktopNav: React.FC<{ items: NavItem[] }> = ({ items }) => {
           <li className="group relative" key={i}>
             <div
               className={cn(
-                'flex items-center gap-1 rounded px-3 py-2 text-sm font-semibold uppercase transition-colors hover:text-primary',
+                'flex items-center gap-1 rounded px-3 py-2 text-[0.95rem] font-semibold transition-colors hover:text-primary',
                 isActive(item) && 'text-primary',
               )}
             >
@@ -98,7 +98,7 @@ const MobileItem: React.FC<{ item: NavItem; depth: number }> = ({ item, depth })
         className="flex items-center justify-between border-b border-border"
         style={{ paddingLeft: depth * 16 }}
       >
-        <NavLabel className={cn('flex-1 py-3', depth === 0 && 'font-semibold uppercase')} item={item} />
+        <NavLabel className={cn('flex-1 py-3', depth === 0 && 'font-semibold')} item={item} />
         {hasChildren && (
           <button
             aria-expanded={open}

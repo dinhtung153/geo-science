@@ -23,6 +23,13 @@ export const dictionary = {
     followUs: 'Kết nối với chúng tôi',
     taxCode: 'MST',
     viewMap: 'Xem bản đồ',
+    priceContact: 'Liên hệ báo giá',
+    viewDetails: 'Xem chi tiết',
+    location: 'Địa điểm',
+    year: 'Năm',
+    client: 'Chủ đầu tư',
+    noItemsYet: 'Chưa có nội dung.',
+    callUs: 'Gọi tư vấn',
   },
   en: {
     posts: 'News',
@@ -45,6 +52,13 @@ export const dictionary = {
     followUs: 'Follow us',
     taxCode: 'Tax code',
     viewMap: 'View map',
+    priceContact: 'Price on request',
+    viewDetails: 'View details',
+    location: 'Location',
+    year: 'Year',
+    client: 'Client',
+    noItemsYet: 'Nothing here yet.',
+    callUs: 'Call us',
   },
 } satisfies Record<Locale, Record<string, string>>
 

@@ -7,6 +7,11 @@ import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { ServicesGrid } from '../../blocks/ServicesGrid/config'
+import { ProductTabs } from '../../blocks/ProductTabs/config'
+import { FeaturedProjects } from '../../blocks/FeaturedProjects/config'
+import { LatestPosts } from '../../blocks/LatestPosts/config'
+import { PartnersStrip } from '../../blocks/PartnersStrip/config'
 import { hero } from '@/heros/config'
 import { slug } from '@/fields/slug'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -79,7 +84,18 @@ export const Pages: CollectionConfig<'pages'> = {
               name: 'layout',
               type: 'blocks',
               localized: true,
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                ServicesGrid,
+                ProductTabs,
+                FeaturedProjects,
+                LatestPosts,
+                PartnersStrip,
+                CallToAction,
+                Content,
+                MediaBlock,
+                Archive,
+                FormBlock,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,
