@@ -2,6 +2,7 @@ import { getServerSideSitemap } from 'next-sitemap'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
+import { allLocalizedPaths } from '@/i18n/config'
 
 const getPagesSitemap = unstable_cache(
   async () => {
@@ -31,26 +32,22 @@ const getPagesSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const defaultSitemap = [
-      {
-        loc: `${SITE_URL}/search`,
+    const defaultSitemap = ['/search', '/posts'].flatMap((route) =>
+      allLocalizedPaths(route).map((path) => ({
+        loc: `${SITE_URL}${path}`,
         lastmod: dateFallback,
-      },
-      {
-        loc: `${SITE_URL}/posts`,
-        lastmod: dateFallback,
-      },
-    ]
+      })),
+    )
 
     const sitemap = results.docs
       ? results.docs
           .filter((page) => Boolean(page?.slug))
-          .map((page) => {
-            return {
-              loc: page?.slug === 'home' ? `${SITE_URL}/` : `${SITE_URL}/${page?.slug}`,
+          .flatMap((page) =>
+            allLocalizedPaths(page?.slug === 'home' ? '/' : `/${page?.slug}`).map((path) => ({
+              loc: `${SITE_URL}${path}`,
               lastmod: page.updatedAt || dateFallback,
-            }
-          })
+            })),
+          )
       : []
 
     return [...defaultSitemap, ...sitemap]

@@ -7,15 +7,24 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
+import { defaultLocale, isLocale, type Locale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionary'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
 
-export default async function Page() {
+type Args = {
+  params: Promise<{ locale: string }>
+}
+
+export default async function Page({ params }: Args) {
+  const { locale: localeParam } = await params
+  const locale: Locale = isLocale(localeParam) ? localeParam : defaultLocale
   const payload = await getPayload({ config: configPromise })
 
   const posts = await payload.find({
     collection: 'posts',
+    locale,
     depth: 1,
     limit: 12,
     overrideAccess: false,
@@ -32,7 +41,7 @@ export default async function Page() {
       <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none">
-          <h1>Posts</h1>
+          <h1>{getDictionary(locale).posts}</h1>
         </div>
       </div>
 
@@ -56,8 +65,10 @@ export default async function Page() {
   )
 }
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata({ params }: Args): Promise<Metadata> {
+  const { locale: localeParam } = await params
+  const locale: Locale = isLocale(localeParam) ? localeParam : defaultLocale
   return {
-    title: `Payload Website Template Posts`,
+    title: getDictionary(locale).posts,
   }
 }

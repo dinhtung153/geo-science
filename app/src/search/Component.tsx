@@ -4,16 +4,20 @@ import { Label } from '@/components/ui/label'
 import React, { useState, useEffect } from 'react'
 import { useDebounce } from '@/utilities/useDebounce'
 import { useRouter } from 'next/navigation'
+import { useLocale } from '@/i18n/useLocale'
 
-export const Search: React.FC = () => {
+export const Search: React.FC<{ placeholder?: string }> = ({ placeholder = 'Search' }) => {
   const [value, setValue] = useState('')
   const router = useRouter()
+  const locale = useLocale()
 
   const debouncedValue = useDebounce(value)
 
   useEffect(() => {
-    router.push(`/search${debouncedValue ? `?q=${debouncedValue}` : ''}`)
-  }, [debouncedValue, router])
+    router.push(
+      `/${locale}/search${debouncedValue ? `?q=${encodeURIComponent(debouncedValue)}` : ''}`,
+    )
+  }, [debouncedValue, locale, router])
 
   return (
     <div>
@@ -30,7 +34,7 @@ export const Search: React.FC = () => {
           onChange={(event) => {
             setValue(event.target.value)
           }}
-          placeholder="Search"
+          placeholder={placeholder}
         />
         <button type="submit" className="sr-only">
           submit

@@ -11,6 +11,7 @@ export const searchFields: Field[] = [
   },
   {
     name: 'meta',
+    localized: true,
     label: 'Meta',
     type: 'group',
     index: true,

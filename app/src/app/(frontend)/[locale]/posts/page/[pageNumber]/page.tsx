@@ -8,17 +8,21 @@ import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
 import { notFound } from 'next/navigation'
+import { defaultLocale, isLocale, type Locale } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionary'
 
 export const revalidate = 600
 
 type Args = {
   params: Promise<{
+    locale: string
     pageNumber: string
   }>
 }
 
 export default async function Page({ params: paramsPromise }: Args) {
-  const { pageNumber } = await paramsPromise
+  const { pageNumber, locale: localeParam } = await paramsPromise
+  const locale: Locale = isLocale(localeParam) ? localeParam : defaultLocale
   const payload = await getPayload({ config: configPromise })
 
   const sanitizedPageNumber = Number(pageNumber)
@@ -27,6 +31,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   const posts = await payload.find({
     collection: 'posts',
+    locale,
     depth: 1,
     limit: 12,
     page: sanitizedPageNumber,
@@ -38,7 +43,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       <PageClient />
       <div className="container mb-16">
         <div className="prose dark:prose-invert max-w-none">
-          <h1>Posts</h1>
+          <h1>{getDictionary(locale).posts}</h1>
         </div>
       </div>
 
@@ -63,9 +68,10 @@ export default async function Page({ params: paramsPromise }: Args) {
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { pageNumber } = await paramsPromise
+  const { pageNumber, locale: localeParam } = await paramsPromise
+  const locale: Locale = isLocale(localeParam) ? localeParam : defaultLocale
   return {
-    title: `Payload Website Template Posts Page ${pageNumber || ''}`,
+    title: `${getDictionary(locale).postsPage} ${pageNumber || ''}`,
   }
 }
 

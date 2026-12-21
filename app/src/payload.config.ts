@@ -14,6 +14,9 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { en } from '@payloadcms/translations/languages/en'
+import { vi } from '@payloadcms/translations/languages/vi'
+import { defaultLocale } from './i18n/config'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -54,6 +57,20 @@ export default buildConfig({
         },
       ],
     },
+  },
+  // Content localization: Vietnamese is the default, English falls back to Vietnamese when empty
+  localization: {
+    locales: [
+      { code: 'vi', label: 'Tiếng Việt' },
+      { code: 'en', label: 'English' },
+    ],
+    defaultLocale,
+    fallback: true,
+  },
+  // Admin panel UI language
+  i18n: {
+    supportedLanguages: { vi, en },
+    fallbackLanguage: 'vi',
   },
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,

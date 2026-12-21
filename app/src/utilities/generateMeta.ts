@@ -4,6 +4,7 @@ import type { Media, Page, Post, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
+import { defaultLocale, type Locale } from '@/i18n/config'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
@@ -21,8 +22,9 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
 
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  locale?: Locale
 }): Promise<Metadata> => {
-  const { doc } = args
+  const { doc, locale = defaultLocale } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
@@ -42,6 +44,7 @@ export const generateMeta = async (args: {
           ]
         : undefined,
       title,
+      locale: locale === 'vi' ? 'vi_VN' : 'en_US',
       url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
     }),
     title,

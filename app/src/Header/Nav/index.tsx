@@ -1,12 +1,13 @@
 'use client'
 
-import React from 'react'
+import React, { Suspense } from 'react'
 
 import type { Header as HeaderType } from '@/payload-types'
 
 import { CMSLink } from '@/components/Link'
-import Link from 'next/link'
+import Link from '@/components/LocaleLink'
 import { SearchIcon } from 'lucide-react'
+import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 
 export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
   const navItems = data?.navItems || []
@@ -20,6 +21,9 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
         <span className="sr-only">Search</span>
         <SearchIcon className="w-5 text-primary" />
       </Link>
+      <Suspense fallback={null}>
+        <LanguageSwitcher className="ml-2" />
+      </Suspense>
     </nav>
   )
 }

@@ -82,6 +82,7 @@ export const plugins: Plugin[] = [
   }),
   searchPlugin({
     collections: ['posts'],
+    localize: true,
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
       fields: ({ defaultFields }) => {
