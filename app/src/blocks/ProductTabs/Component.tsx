@@ -5,7 +5,7 @@ import React from 'react'
 import type { ProductCategory, ProductTabsBlock as Props } from '@/payload-types'
 import type { Locale } from '@/i18n/config'
 
-import { ProductCard } from '@/components/ProductCard'
+import { ProductCard, productCardSelect } from '@/components/ProductCard'
 import { SectionHeader } from '@/components/SectionHeader'
 import { getDictionary } from '@/i18n/dictionary'
 import { ProductTabsClient } from './Tabs.client'
@@ -61,7 +61,7 @@ export const ProductTabsBlock: React.FC<Props & { locale?: Locale }> = async ({
         overrideAccess: false,
         sort: featuredFirst !== false ? ['-featured', '-publishedAt'] : ['-publishedAt'],
         where: { category: { in: withDescendants(category.id, allCategories) } },
-        select: { title: true, slug: true, images: true, brand: true, price: true, sku: true },
+        select: productCardSelect,
       })
       return { id: category.id, title: category.title, slug: category.slug, products: docs }
     }),
@@ -71,9 +71,10 @@ export const ProductTabsBlock: React.FC<Props & { locale?: Locale }> = async ({
   if (nonEmpty.length === 0) return null
 
   return (
-    <section className="border-y border-border bg-card py-20 md:py-24">
+    <section className="py-20 md:py-28">
       <div className="container">
         <SectionHeader
+          eyebrow={locale === 'vi' ? 'Sản phẩm' : 'Products'}
           intro={intro}
           link={seeAllLabel ? { href: '/products', label: seeAllLabel } : null}
           title={title}
@@ -83,7 +84,7 @@ export const ProductTabsBlock: React.FC<Props & { locale?: Locale }> = async ({
             id: String(tab.id),
             label: tab.title,
             content: (
-              <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
                 {tab.products.map((product) => (
                   <li key={product.id}>
                     <ProductCard locale={locale} priceOnRequest={t.priceContact} product={product} />

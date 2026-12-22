@@ -28,8 +28,12 @@ export const Email: React.FC<
       <Input
         defaultValue={defaultValue}
         id={name}
-        type="text"
-        {...register(name, { pattern: /^\S[^\s@]*@\S+$/, required })}
+        autoComplete="email"
+        inputMode="email"
+        type="email"
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
+        aria-invalid={errors[name] ? true : undefined}
+        {...register(name, { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, required })}
       />
 
       {errors[name] && <Error name={name} />}

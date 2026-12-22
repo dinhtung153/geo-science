@@ -6,7 +6,7 @@ import { type VariantProps, cva } from 'class-variance-authority'
 import * as React from 'react'
 
 const labelVariants = cva(
-  'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+  'mb-2 block text-sm font-semibold leading-snug text-heading peer-disabled:cursor-not-allowed peer-disabled:opacity-70 [&_.required]:text-destructive',
 )
 
 const Label: React.FC<

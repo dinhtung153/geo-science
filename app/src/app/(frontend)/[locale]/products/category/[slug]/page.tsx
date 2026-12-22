@@ -8,19 +8,21 @@ import { getProductCategoryTree, parsePage } from '@/utilities/catalog'
 
 type Args = {
   params: Promise<{ locale: string; slug: string }>
-  searchParams: Promise<{ page?: string }>
+  searchParams: Promise<{ page?: string; q?: string; brand?: string }>
 }
 
 export default async function ProductCategoryPage({ params, searchParams }: Args) {
   const { locale: l, slug } = await params
   const locale = isLocale(l) ? l : defaultLocale
-  const { page } = await searchParams
+  const { page, q, brand } = await searchParams
   return (
     <ProductListing
       categorySlug={decodeURIComponent(slug)}
       locale={locale}
       notFound={notFound}
       page={parsePage(page)}
+      q={typeof q === 'string' ? q : undefined}
+      brand={typeof brand === 'string' ? brand : undefined}
     />
   )
 }

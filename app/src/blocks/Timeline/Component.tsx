@@ -5,19 +5,19 @@ import type { TimelineBlock as Props } from '@/payload-types'
 import { SectionHeader } from '@/components/SectionHeader'
 
 /** Company history: years on a vertical rule, like readings logged over time */
-export const TimelineBlock: React.FC<Props> = ({ title, intro, items }) => {
+export const TimelineBlock: React.FC<Props & { locale?: string }> = ({ title, intro, items, locale }) => {
   if (!items?.length) return null
 
   return (
-    <section className="border-y border-border bg-card py-16 md:py-20">
+    <section className="border-y border-border bg-paper py-20 md:py-28">
       <div className="container">
-        <SectionHeader intro={intro} title={title} />
-        <ol className="relative max-w-3xl border-l-2 border-grid">
+        <SectionHeader eyebrow={locale === 'en' ? 'Milestones' : 'Các cột mốc'} intro={intro} title={title} />
+        <ol className="relative grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => (
-            <li className="relative pb-10 pl-8 last:pb-0 md:pl-12" key={item.id ?? i}>
-              <span aria-hidden className="absolute -left-[7px] top-2 size-3 rounded-full border-2 border-card bg-signal" />
-              <p className="figures font-display text-3xl font-semibold text-primary">{item.year}</p>
-              <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
+            <li className="relative bg-card p-7 md:p-8" data-reveal key={item.id ?? i}>
+              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary to-cyan" />
+              <p className="figures font-mono text-3xl font-medium text-primary">{item.year}</p>
+              <h3 className="mt-4 text-lg font-bold leading-snug">{item.title}</h3>
               {item.text && <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>}
             </li>
           ))}

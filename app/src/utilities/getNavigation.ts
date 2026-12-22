@@ -12,6 +12,8 @@ export type NavItem = {
   label: string
   href: string | null
   newTab?: boolean
+  /** Rendered as a wide mega menu (set for the product-category submenu) */
+  mega?: boolean
   children: NavItem[]
 }
 
@@ -121,7 +123,10 @@ const getHeaderNavigation = async (locale: Locale): Promise<NavItem[]> => {
           (child.subItems || []).map((grandchild) => toNavItem(grandchild.link)),
         ),
       )
-      return toNavItem(item.link, [...auto, ...manual])
+      return {
+        ...toNavItem(item.link, [...auto, ...manual]),
+        mega: item.submenuSource === 'product-categories',
+      }
     }),
   )
 }
@@ -131,6 +136,6 @@ const getHeaderNavigation = async (locale: Locale): Promise<NavItem[]> => {
  * ("global_header") and by any change to content that appears in menus ("navigation").
  */
 export const getCachedHeaderNavigation = (locale: Locale) =>
-  unstable_cache(() => getHeaderNavigation(locale), ['header-navigation', locale], {
+  unstable_cache(() => getHeaderNavigation(locale), ['header-navigation-v2', locale], {
     tags: ['global_header', 'navigation'],
   })

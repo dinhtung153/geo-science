@@ -38,7 +38,10 @@ export const plugins: Plugin[] = [
             return {
               ...field,
               admin: {
-                description: 'You will need to rebuild the website when changing this field.',
+                description: {
+                  vi: 'Đường dẫn cũ, ví dụ /san-pham-cu. Website tự cập nhật sau khi lưu.',
+                  en: 'The old path, e.g. /old-product. The website updates after saving.',
+                },
               },
             }
           }
@@ -47,6 +50,17 @@ export const plugins: Plugin[] = [
       },
       hooks: {
         afterChange: [revalidateRedirects],
+      },
+      labels: {
+        singular: { vi: 'Chuyển hướng', en: 'Redirect' },
+        plural: { vi: 'Chuyển hướng (redirect)', en: 'Redirects' },
+      },
+      admin: {
+        group: { vi: 'Hệ thống', en: 'System' },
+        description: {
+          vi: 'Chuyển người xem từ đường dẫn cũ sang trang mới, ví dụ khi đổi slug hoặc chuyển từ website cũ.',
+          en: 'Send visitors from an old URL to a new page, e.g. after changing a slug or moving from an old site.',
+        },
       },
     },
   }),
@@ -63,6 +77,17 @@ export const plugins: Plugin[] = [
       payment: false,
     },
     formOverrides: {
+      labels: {
+        singular: { vi: 'Form', en: 'Form' },
+        plural: { vi: 'Form', en: 'Forms' },
+      },
+      admin: {
+        group: { vi: 'Form liên hệ', en: 'Contact forms' },
+        description: {
+          vi: 'Các form trên website (liên hệ, báo giá). Gắn form vào trang bằng khối "Thông tin liên hệ + form" hoặc "Form".',
+          en: 'Website forms (contact, quote). Add a form to a page with the "Contact details + form" or "Form" block.',
+        },
+      },
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
           if ('name' in field && field.name === 'confirmationMessage') {
@@ -83,14 +108,50 @@ export const plugins: Plugin[] = [
         })
       },
     },
+    formSubmissionOverrides: {
+      labels: {
+        singular: { vi: 'Yêu cầu đã nhận', en: 'Form submission' },
+        plural: { vi: 'Yêu cầu đã nhận', en: 'Form submissions' },
+      },
+      admin: {
+        group: { vi: 'Form liên hệ', en: 'Contact forms' },
+        description: {
+          vi: 'Các yêu cầu khách hàng gửi qua form trên website, mới nhất ở trên cùng.',
+          en: 'Requests sent through the website forms, newest first.',
+        },
+        defaultColumns: ['form', 'createdAt'],
+      },
+      defaultSort: '-createdAt',
+    },
   }),
   searchPlugin({
     collections: ['posts', 'products', 'services', 'projects'],
     localize: true,
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
+      labels: {
+        singular: { vi: 'Kết quả tìm kiếm', en: 'Search result' },
+        plural: { vi: 'Chỉ mục tìm kiếm', en: 'Search results' },
+      },
+      admin: {
+        group: { vi: 'Hệ thống', en: 'System' },
+        defaultColumns: ['title'],
+        useAsTitle: 'title',
+        description: {
+          vi: 'Danh sách được tạo tự động để phục vụ ô tìm kiếm trên website. Tự cập nhật khi sản phẩm, dịch vụ, dự án hoặc tin tức được tạo hay sửa, không cần chỉnh tay.',
+          en: 'Generated automatically for the website search. It updates itself when products, services, projects or posts are created or edited; no need to edit it.',
+        },
+      },
       fields: ({ defaultFields }) => {
-        return [...defaultFields, ...searchFields]
+        const labels: Record<string, { vi: string; en: string }> = {
+          title: { vi: 'Tiêu đề', en: 'Title' },
+          priority: { vi: 'Độ ưu tiên', en: 'Priority' },
+          doc: { vi: 'Nội dung gốc', en: 'Document' },
+        }
+        const translated = defaultFields.map((field) =>
+          'name' in field && labels[field.name] ? { ...field, label: labels[field.name] } : field,
+        )
+        return [...translated, ...searchFields]
       },
     },
   }),

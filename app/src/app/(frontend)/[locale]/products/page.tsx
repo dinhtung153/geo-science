@@ -9,14 +9,16 @@ import { parsePage } from '@/utilities/catalog'
 
 type Args = {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ page?: string }>
+  searchParams: Promise<{ page?: string; q?: string; brand?: string }>
 }
 
 export default async function ProductsPage({ params, searchParams }: Args) {
   const { locale: l } = await params
   const locale = isLocale(l) ? l : defaultLocale
-  const { page } = await searchParams
-  return <ProductListing locale={locale} notFound={notFound} page={parsePage(page)} />
+  const { page, q, brand } = await searchParams
+  return <ProductListing locale={locale} notFound={notFound} page={parsePage(page)}
+      q={typeof q === 'string' ? q : undefined}
+      brand={typeof brand === 'string' ? brand : undefined} />
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {

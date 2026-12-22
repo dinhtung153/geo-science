@@ -29,8 +29,8 @@ export const ProductTabsClient: React.FC<{ panels: Panel[] }> = ({ panels }) => 
               aria-controls={`${baseId}-panel-${panel.id}`}
               aria-selected={i === active}
               className={cn(
-                'relative shrink-0 px-4 pb-3 pt-2 text-sm font-semibold transition-colors md:text-base',
-                i === active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                'relative min-h-11 shrink-0 px-4 pb-3 pt-2 text-sm font-semibold transition-colors md:text-[0.9375rem]',
+                i === active ? 'text-primary' : 'text-muted-foreground hover:text-heading',
               )}
               id={`${baseId}-tab-${panel.id}`}
               key={panel.id}
@@ -47,11 +47,11 @@ export const ProductTabsClient: React.FC<{ panels: Panel[] }> = ({ panels }) => 
               type="button"
             >
               {panel.label}
-              {/* Active marker: a signal-coloured bar sitting on the baseline */}
+              {/* Active marker: a bar sitting on the baseline */}
               <span
                 aria-hidden
                 className={cn(
-                  'absolute inset-x-4 -bottom-px h-[3px] bg-signal transition-opacity',
+                  'absolute inset-x-4 -bottom-px h-[3px] bg-primary transition-opacity',
                   i === active ? 'opacity-100' : 'opacity-0',
                 )}
               />

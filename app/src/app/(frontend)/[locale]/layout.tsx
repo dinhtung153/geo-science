@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 
-import { cn } from '@/utilities/ui'
-import { Barlow_Condensed, Be_Vietnam_Pro } from 'next/font/google'
+import { Be_Vietnam_Pro } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
+import { RevealOnScroll } from '@/components/RevealOnScroll'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { Providers } from '@/providers'
@@ -23,17 +23,11 @@ type Args = {
   params: Promise<{ locale: string }>
 }
 
+// Be Vietnam Pro everywhere: headings, body and labels (designed for Vietnamese diacritics)
 const bodyFont = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-body',
-  display: 'swap',
-})
-
-const displayFont = Barlow_Condensed({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display-face',
   display: 'swap',
 })
 
@@ -48,7 +42,7 @@ export default async function RootLayout({ children, params }: Args) {
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(bodyFont.variable, displayFont.variable)} lang={locale} suppressHydrationWarning>
+    <html className={bodyFont.variable} lang={locale} suppressHydrationWarning>
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
@@ -56,15 +50,21 @@ export default async function RootLayout({ children, params }: Args) {
       </head>
       <body>
         <Providers>
-          <AdminBar
-            adminBarProps={{
-              preview: isEnabled,
-            }}
-          />
+          {/* The Payload admin bar only appears in draft preview, where it carries "Exit preview" */}
+          {isEnabled && <AdminBar adminBarProps={{ preview: true }} />}
 
+          <a
+            className="sr-only z-[60] rounded-sm bg-primary px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            href="#main"
+          >
+            {locale === 'vi' ? 'Chuyển đến nội dung chính' : 'Skip to main content'}
+          </a>
           <Header locale={locale} />
-          {children}
+          <main className="flex-1" id="main" tabIndex={-1}>
+            {children}
+          </main>
           <Footer locale={locale} />
+          <RevealOnScroll />
         </Providers>
       </body>
     </html>

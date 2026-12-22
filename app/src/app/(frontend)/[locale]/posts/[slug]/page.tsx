@@ -7,6 +7,7 @@ import type { Category, Post } from '@/payload-types'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import Link from '@/components/LocaleLink'
 import { Media } from '@/components/Media'
+import { PostMeta } from '@/blocks/LatestPosts/Component'
 import { PageHeader, type Crumb } from '@/components/PageHeader'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import RichText from '@/components/RichText'
@@ -64,7 +65,22 @@ export default async function PostPage({ params }: Args) {
     ...(category ? [{ label: category.title, href: `/posts/category/${category.slug}` }] : []),
     { label: post.title },
   ]
-  const related = (post.relatedPosts || []).filter((p): p is Post => typeof p === 'object')
+  let related = (post.relatedPosts || []).filter((p): p is Post => typeof p === 'object')
+  if (related.length === 0) {
+    const payload = await getPayloadClient()
+    const { docs } = await payload.find({
+      collection: 'posts',
+      locale,
+      depth: 1,
+      limit: 3,
+      overrideAccess: false,
+      sort: '-publishedAt',
+      where: {
+        and: [{ id: { not_equals: post.id } }, ...(category ? [{ categories: { in: [category.id] } }] : [])],
+      },
+    })
+    related = docs
+  }
   const authors = (post.populatedAuthors || []).map((a) => a.name).filter(Boolean)
 
   return (
@@ -73,7 +89,7 @@ export default async function PostPage({ params }: Args) {
       <PayloadRedirects disableNotFound locale={locale} url={url} />
       {draft && <LivePreviewListener />}
 
-      <PageHeader crumbs={crumbs} title={post.title}>
+      <PageHeader crumbs={crumbs} eyebrow={category?.title} title={post.title}>
         <p className="figures mt-4 text-sm text-white/65">
           <time dateTime={post.publishedAt || undefined}>{formatDate(post.publishedAt, locale)}</time>
           {authors.length > 0 && <span>, {authors.join(', ')}</span>}
@@ -90,14 +106,22 @@ export default async function PostPage({ params }: Args) {
       </div>
 
       {related.length > 0 && (
-        <section className="border-t border-border bg-card">
-          <div className="container py-12">
-            <h2 className="mb-6 font-display text-3xl font-semibold">{t.posts}</h2>
-            <ul className="grid gap-6 md:grid-cols-3">
+        <section className="border-t border-border bg-paper">
+          <div className="container py-12 lg:py-16">
+            <h2 className="mb-6 text-2xl font-extrabold md:text-3xl">{t.relatedPosts}</h2>
+            <ul className="grid gap-x-6 gap-y-8 md:grid-cols-3">
               {related.map((p) => (
                 <li key={p.id}>
-                  <Link className="font-semibold hover:text-primary" href={`/posts/${p.slug}`}>
-                    {p.title}
+                  <Link className="group block" href={`/posts/${p.slug}`}>
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-muted">
+                      {p.heroImage && typeof p.heroImage === 'object' && (
+                        <Media fill imgClassName="object-cover" resource={p.heroImage} size="(min-width: 768px) 33vw, 100vw" />
+                      )}
+                    </div>
+                    <div className="mt-4">
+                      <PostMeta locale={locale} post={p} />
+                    </div>
+                    <h3 className="mt-2 font-bold leading-snug text-heading group-hover:text-primary">{p.title}</h3>
                   </Link>
                 </li>
               ))}

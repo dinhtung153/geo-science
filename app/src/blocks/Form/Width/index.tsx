@@ -4,10 +4,7 @@ export const Width: React.FC<{
   children: React.ReactNode
   className?: string
   width?: number | string
-}> = ({ children, className, width }) => {
-  return (
-    <div className={className} style={{ maxWidth: width ? `${width}%` : undefined }}>
-      {children}
-    </div>
-  )
+}> = ({ children, className }) => {
+  // The field's width is applied by the form grid (see Form/Component.tsx)
+  return <div className={className}>{children}</div>
 }

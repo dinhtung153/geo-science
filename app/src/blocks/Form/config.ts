@@ -13,6 +13,7 @@ export const FormBlock: Block = {
   fields: [
     {
       name: 'form',
+      label: { vi: 'Form', en: 'Form' },
       type: 'relationship',
       relationTo: 'forms',
       required: true,
@@ -20,7 +21,7 @@ export const FormBlock: Block = {
     {
       name: 'enableIntro',
       type: 'checkbox',
-      label: 'Enable Intro Content',
+      label: { vi: 'Hiện nội dung giới thiệu', en: 'Enable Intro Content' },
     },
     {
       name: 'introContent',
@@ -38,14 +39,14 @@ export const FormBlock: Block = {
           ]
         },
       }),
-      label: 'Intro Content',
+      label: { vi: 'Nội dung giới thiệu', en: 'Intro Content' },
     },
   ],
   graphQL: {
     singularName: 'FormBlock',
   },
   labels: {
-    plural: 'Form Blocks',
-    singular: 'Form Block',
+    plural: { vi: 'Form', en: 'Form Blocks' },
+    singular: { vi: 'Form', en: 'Form Block' },
   },
 }

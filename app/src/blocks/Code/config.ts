@@ -3,6 +3,10 @@ import type { Block } from 'payload'
 export const Code: Block = {
   slug: 'code',
   interfaceName: 'CodeBlock',
+  labels: {
+    singular: { vi: 'Đoạn code', en: 'Code' },
+    plural: { vi: 'Đoạn code', en: 'Code' },
+  },
   fields: [
     {
       name: 'language',

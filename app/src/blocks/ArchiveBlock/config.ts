@@ -24,7 +24,7 @@ export const Archive: Block = {
           ]
         },
       }),
-      label: 'Intro Content',
+      label: { vi: 'Nội dung giới thiệu', en: 'Intro Content' },
     },
     {
       name: 'populateBy',
@@ -32,11 +32,11 @@ export const Archive: Block = {
       defaultValue: 'collection',
       options: [
         {
-          label: 'Collection',
+          label: { vi: 'Lấy theo bộ sưu tập', en: 'Collection' },
           value: 'collection',
         },
         {
-          label: 'Individual Selection',
+          label: { vi: 'Chọn từng bài', en: 'Individual Selection' },
           value: 'selection',
         },
       ],
@@ -48,10 +48,10 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'collection',
       },
       defaultValue: 'posts',
-      label: 'Collections To Show',
+      label: { vi: 'Bộ sưu tập hiển thị', en: 'Collections To Show' },
       options: [
         {
-          label: 'Posts',
+          label: { vi: 'Tin tức', en: 'Posts' },
           value: 'posts',
         },
       ],
@@ -63,7 +63,7 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'collection',
       },
       hasMany: true,
-      label: 'Categories To Show',
+      label: { vi: 'Danh mục hiển thị', en: 'Categories To Show' },
       relationTo: 'categories',
     },
     {
@@ -74,7 +74,7 @@ export const Archive: Block = {
         step: 1,
       },
       defaultValue: 10,
-      label: 'Limit',
+      label: { vi: 'Số lượng', en: 'Limit' },
     },
     {
       name: 'selectedDocs',
@@ -83,12 +83,12 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'selection',
       },
       hasMany: true,
-      label: 'Selection',
+      label: { vi: 'Chọn bài', en: 'Selection' },
       relationTo: ['posts'],
     },
   ],
   labels: {
-    plural: 'Archives',
-    singular: 'Archive',
+    plural: { vi: 'Danh sách bài viết', en: 'Archives' },
+    singular: { vi: 'Danh sách bài viết', en: 'Archive' },
   },
 }

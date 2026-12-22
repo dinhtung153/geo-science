@@ -31,12 +31,13 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     components: {
-      // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
-      beforeLogin: ['@/components/BeforeLogin'],
-      // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
-      beforeDashboard: ['@/components/BeforeDashboard'],
+      // Login logo and header icon use the logo uploaded in Site settings
+      // Sidebar grouped by task, with icons and short hints
+      Nav: '@/components/AdminNav',
+      graphics: {
+        Logo: '@/components/AdminGraphics#AdminLogo',
+        Icon: '@/components/AdminGraphics#AdminIcon',
+      },
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -78,6 +79,18 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { vi, en },
     fallbackLanguage: 'vi',
+    translations: {
+      vi: {
+        'plugin-redirects': {
+          customUrl: 'URL tùy chỉnh',
+          documentToRedirect: 'Trang/nội dung chuyển tới',
+          fromUrl: 'Từ đường dẫn',
+          internalLink: 'Liên kết nội bộ',
+          redirectType: 'Kiểu chuyển hướng',
+          toUrlType: 'Loại đích đến',
+        },
+      },
+    },
   },
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,

@@ -1,5 +1,5 @@
 'use client'
-import { Mail, Menu, Phone, SearchIcon } from 'lucide-react'
+import { Clock, Mail, Menu, Phone, SearchIcon } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import React, { Suspense, useEffect, useState } from 'react'
 
@@ -9,11 +9,10 @@ import type { NavItem } from '@/utilities/getNavigation'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import Link from '@/components/LocaleLink'
 import { SiteLogo } from '@/components/SiteLogo'
-import { SocialLinks } from '@/components/SocialLinks'
 import { getDictionary } from '@/i18n/dictionary'
 import { useLocale } from '@/i18n/useLocale'
-import { useHeaderTheme } from '@/providers/HeaderTheme'
 import { telHref } from '@/utilities/contactLinks'
+import { cn } from '@/utilities/ui'
 import { DesktopNav, MobileNav } from './Nav'
 
 interface HeaderClientProps {
@@ -21,104 +20,133 @@ interface HeaderClientProps {
   settings: SiteSetting
 }
 
+/**
+ * Two rows: a slim navy utility bar (contact, language) that scrolls away, and a sticky
+ * white bar with the logo, navigation, search and the consultation CTA.
+ */
 export const HeaderClient: React.FC<HeaderClientProps> = ({ navItems, settings }) => {
-  /* Storing the value in a useState to avoid hydration errors */
-  const [theme, setTheme] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { headerTheme, setHeaderTheme } = useHeaderTheme()
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const t = getDictionary(useLocale())
 
-  useEffect(() => {
-    setHeaderTheme(null)
-    setMobileOpen(false)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname])
+  useEffect(() => setMobileOpen(false), [pathname])
 
   useEffect(() => {
-    if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [headerTheme])
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const hotline = settings.hotlines?.[0]?.number
   const brandName = settings.shortName || settings.companyName || ''
+  const hours = settings.workingHours?.[0]
 
   return (
-    <header className="relative z-20 border-b border-border bg-card" {...(theme ? { 'data-theme': theme } : {})}>
-      {/* Top bar: hotline, email, socials, language */}
-      <div className="hidden bg-ink text-sm text-white/80 md:block">
-        <div className="container flex h-10 items-center justify-between gap-4">
+    <>
+      {/* Utility bar */}
+      <div className="on-dark hidden bg-navy-950 text-[0.8125rem] text-white/75 lg:block">
+        <div className="container flex h-9 items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             {hotline && (
-              <a className="flex items-center gap-2 hover:text-white" href={telHref(hotline)}>
-                <Phone className="size-4" />
+              <a className="flex items-center gap-2 transition-colors hover:text-white" href={telHref(hotline)}>
+                <Phone aria-hidden className="size-3.5 text-cyan" />
                 <span>
-                  {t.hotline}: <strong className="figures text-white">{hotline}</strong>
+                  {t.hotline}: <strong className="figures font-semibold text-white">{hotline}</strong>
                 </span>
               </a>
             )}
             {settings.email && (
-              <a className="flex items-center gap-2 hover:text-white" href={`mailto:${settings.email}`}>
-                <Mail className="size-4" />
+              <a className="flex items-center gap-2 transition-colors hover:text-white" href={`mailto:${settings.email}`}>
+                <Mail aria-hidden className="size-3.5 text-cyan" />
                 <span>{settings.email}</span>
               </a>
             )}
+            {hours && (
+              <span className="hidden items-center gap-2 xl:flex">
+                <Clock aria-hidden className="size-3.5 text-cyan" />
+                <span>
+                  {hours.days}: {hours.hours}
+                </span>
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-4">
-            <SocialLinks itemClassName="text-white/80 hover:text-white" socials={settings.socials} />
+          <div className="flex items-center gap-5">
             <Suspense fallback={null}>
-              <LanguageSwitcher className="[&_a]:text-white/70 [&_a[aria-current]]:text-white" />
+              <LanguageSwitcher tone="dark" />
             </Suspense>
           </div>
         </div>
       </div>
 
-      {/* Main bar: logo + navigation */}
-      <div className="container flex h-20 items-center justify-between gap-6">
-        <Link className="flex h-12 shrink-0 items-center" href="/">
-          <SiteLogo className="h-12" logo={settings.logo} name={brandName} priority />
-        </Link>
-
-        <DesktopNav items={navItems} />
-
-        <div className="flex items-center gap-2">
-          <Link aria-label={t.search} className="p-2" href="/search">
-            <SearchIcon className="size-5 text-primary" />
+      {/* Main bar */}
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b bg-white/95 backdrop-blur-sm transition-shadow duration-200 supports-[backdrop-filter]:bg-white/90 dark:bg-navy-900/95',
+          scrolled ? 'border-transparent shadow-[0_1px_0_var(--grid),0_8px_24px_-12px_rgb(16_42_67/0.18)]' : 'border-border',
+        )}
+      >
+        <div className="container flex h-[var(--header-h)] items-center gap-4 xl:gap-6">
+          <Link aria-label={brandName} className="flex h-10 shrink-0 items-center xl:h-11" href="/">
+            <SiteLogo className="h-10 xl:h-11" logo={settings.logo} name={brandName} priority />
           </Link>
-          <button
-            aria-expanded={mobileOpen}
-            aria-label={t.menu}
-            className="p-2 lg:hidden"
-            onClick={() => setMobileOpen(true)}
-            type="button"
-          >
-            <Menu className="size-6" />
-          </button>
+
+          <DesktopNav items={navItems} labels={{ viewAll: t.viewAll, allProducts: t.allProducts }} />
+
+          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+            <Link
+              aria-label={t.search}
+              className="flex size-11 items-center justify-center rounded-sm text-heading transition-colors hover:bg-muted hover:text-primary"
+              href="/search"
+            >
+              <SearchIcon className="size-5" />
+            </Link>
+            <Link
+              className="ml-2 hidden h-11 items-center whitespace-nowrap rounded-sm bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:inline-flex xl:px-5"
+              href="/contact"
+            >
+              {t.requestConsult}
+            </Link>
+            <button
+              aria-controls="mobile-menu"
+              aria-expanded={mobileOpen}
+              aria-label={t.menu}
+              className="flex size-11 items-center justify-center rounded-sm text-heading hover:bg-muted lg:hidden"
+              onClick={() => setMobileOpen(true)}
+              type="button"
+            >
+              <Menu className="size-6" />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <MobileNav
+        cta={{ href: '/contact', label: t.requestConsult }}
         footer={
           <div className="space-y-3 text-sm">
             {hotline && (
-              <a className="flex items-center gap-2" href={telHref(hotline)}>
-                <Phone className="size-4" /> {hotline}
+              <a className="flex min-h-11 items-center gap-3 font-semibold text-heading" href={telHref(hotline)}>
+                <Phone aria-hidden className="size-4 text-primary" /> <span className="figures">{hotline}</span>
               </a>
             )}
             {settings.email && (
-              <a className="flex items-center gap-2" href={`mailto:${settings.email}`}>
-                <Mail className="size-4" /> {settings.email}
+              <a className="flex min-h-11 items-center gap-3" href={`mailto:${settings.email}`}>
+                <Mail aria-hidden className="size-4 text-primary" /> {settings.email}
               </a>
             )}
-            <Suspense fallback={null}>
-              <LanguageSwitcher />
-            </Suspense>
+            <div className="flex items-center gap-4 pt-2">
+              <Suspense fallback={null}>
+                <LanguageSwitcher />
+              </Suspense>
+            </div>
           </div>
         }
         items={navItems}
         onClose={() => setMobileOpen(false)}
         open={mobileOpen}
       />
-    </header>
+    </>
   )
 }

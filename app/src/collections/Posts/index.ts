@@ -5,6 +5,8 @@ import {
   FixedToolbarFeature,
   HeadingFeature,
   HorizontalRuleFeature,
+  OrderedListFeature,
+  UnorderedListFeature,
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
@@ -73,6 +75,7 @@ export const Posts: CollectionConfig<'posts'> = {
   fields: [
     {
       name: 'title',
+      label: { vi: 'Tiêu đề', en: 'Title' },
       type: 'text',
       localized: true,
       required: true,
@@ -84,6 +87,7 @@ export const Posts: CollectionConfig<'posts'> = {
           fields: [
             {
               name: 'heroImage',
+              label: { vi: 'Ảnh đại diện', en: 'Hero image' },
               type: 'upload',
               relationTo: 'media',
             },
@@ -100,6 +104,8 @@ export const Posts: CollectionConfig<'posts'> = {
                     FixedToolbarFeature(),
                     InlineToolbarFeature(),
                     HorizontalRuleFeature(),
+    UnorderedListFeature(),
+    OrderedListFeature(),
                   ]
                 },
               }),
@@ -107,12 +113,13 @@ export const Posts: CollectionConfig<'posts'> = {
               required: true,
             },
           ],
-          label: 'Content',
+          label: { vi: 'Nội dung', en: 'Content' },
         },
         {
           fields: [
             {
               name: 'relatedPosts',
+              label: { vi: 'Bài liên quan', en: 'Related posts' },
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -129,6 +136,7 @@ export const Posts: CollectionConfig<'posts'> = {
             },
             {
               name: 'categories',
+              label: { vi: 'Danh mục', en: 'Categories' },
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -137,7 +145,7 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'categories',
             },
           ],
-          label: 'Meta',
+          label: { vi: 'Liên kết & phân loại', en: 'Meta' },
         },
         {
           name: 'meta',
@@ -171,6 +179,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
     {
       name: 'publishedAt',
+      label: { vi: 'Ngày đăng', en: 'Published at' },
       type: 'date',
       admin: {
         date: {
@@ -191,6 +200,7 @@ export const Posts: CollectionConfig<'posts'> = {
     },
     {
       name: 'authors',
+      label: { vi: 'Tác giả', en: 'Authors' },
       type: 'relationship',
       admin: {
         position: 'sidebar',

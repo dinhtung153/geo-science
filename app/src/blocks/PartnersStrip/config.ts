@@ -17,5 +17,16 @@ export const PartnersStrip: Block = {
       type: 'checkbox',
       defaultValue: false,
     },
+    {
+      name: 'show',
+      label: { vi: 'Hiển thị', en: 'Show' },
+      type: 'select',
+      defaultValue: 'all',
+      options: [
+        { label: { vi: 'Hãng sản xuất và đối tác (2 nhóm)', en: 'Manufacturers and partners (two groups)' }, value: 'all' },
+        { label: { vi: 'Chỉ hãng sản xuất', en: 'Manufacturers only' }, value: 'manufacturers' },
+        { label: { vi: 'Chỉ đối tác, khách hàng', en: 'Partners only' }, value: 'partners' },
+      ],
+    },
   ],
 }

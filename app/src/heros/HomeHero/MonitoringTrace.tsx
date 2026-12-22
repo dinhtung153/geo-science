@@ -34,7 +34,7 @@ export const MonitoringTrace: React.FC = () => (
     ))}
     {/* Alarm threshold */}
     <line
-      stroke="var(--signal)"
+      stroke="var(--cyan)"
       strokeDasharray="6 8"
       strokeOpacity="0.45"
       strokeWidth="1"
@@ -54,7 +54,7 @@ export const MonitoringTrace: React.FC = () => (
       clipPath="url(#trace-reveal)"
       d={path}
       fill="none"
-      stroke="var(--signal)"
+      stroke="var(--cyan)"
       strokeLinejoin="round"
       strokeWidth="1.5"
       vectorEffect="non-scaling-stroke"

@@ -7,6 +7,7 @@ import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { Solutions } from '../../blocks/Solutions/config'
 import { ServicesGrid } from '../../blocks/ServicesGrid/config'
 import { ProductTabs } from '../../blocks/ProductTabs/config'
 import { FeaturedProjects } from '../../blocks/FeaturedProjects/config'
@@ -70,6 +71,7 @@ export const Pages: CollectionConfig<'pages'> = {
   fields: [
     {
       name: 'title',
+      label: { vi: 'Tiêu đề', en: 'Title' },
       type: 'text',
       localized: true,
       required: true,
@@ -79,15 +81,17 @@ export const Pages: CollectionConfig<'pages'> = {
       tabs: [
         {
           fields: [hero],
-          label: 'Hero',
+          label: { vi: 'Banner', en: 'Hero' },
         },
         {
           fields: [
             {
               name: 'layout',
+              label: { vi: 'Các khối nội dung', en: 'Layout' },
               type: 'blocks',
               localized: true,
               blocks: [
+                Solutions,
                 ServicesGrid,
                 ProductTabs,
                 FeaturedProjects,
@@ -108,7 +112,7 @@ export const Pages: CollectionConfig<'pages'> = {
               },
             },
           ],
-          label: 'Content',
+          label: { vi: 'Nội dung', en: 'Content' },
         },
         {
           name: 'meta',
@@ -142,6 +146,7 @@ export const Pages: CollectionConfig<'pages'> = {
     },
     {
       name: 'publishedAt',
+      label: { vi: 'Ngày đăng', en: 'Published at' },
       type: 'date',
       admin: {
         position: 'sidebar',

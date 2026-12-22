@@ -3,6 +3,8 @@ import {
   FixedToolbarFeature,
   HeadingFeature,
   HorizontalRuleFeature,
+  OrderedListFeature,
+  UnorderedListFeature,
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
@@ -19,5 +21,7 @@ export const contentEditor = lexicalEditor({
     FixedToolbarFeature(),
     InlineToolbarFeature(),
     HorizontalRuleFeature(),
+    UnorderedListFeature(),
+    OrderedListFeature(),
   ],
 })

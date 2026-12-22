@@ -4,7 +4,7 @@ import type { Page } from '@/payload-types'
 import type { Locale } from '@/i18n/config'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
-import { CallToActionBlock } from '@/blocks/CallToAction/Component'
+import { CallToActionSection } from '@/blocks/CallToAction/Section'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
@@ -16,11 +16,12 @@ import { PartnersStripBlock } from '@/blocks/PartnersStrip/Component'
 import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
 import { TimelineBlock } from '@/blocks/Timeline/Component'
 import { KeyFiguresBlock } from '@/blocks/KeyFigures/Component'
+import { SolutionsBlock } from '@/blocks/Solutions/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
   content: ContentBlock,
-  cta: CallToActionBlock,
+  cta: CallToActionSection,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
   servicesGrid: ServicesGridBlock,
@@ -31,6 +32,7 @@ const blockComponents = {
   contactInfo: ContactInfoBlock,
   timeline: TimelineBlock,
   keyFigures: KeyFiguresBlock,
+  solutions: SolutionsBlock,
 }
 
 /** Section blocks that manage their own full-width background and spacing */
@@ -44,6 +46,7 @@ const fullBleedBlocks = new Set<string>([
   'timeline',
   'keyFigures',
   'cta',
+  'solutions',
 ])
 
 export const RenderBlocks: React.FC<{

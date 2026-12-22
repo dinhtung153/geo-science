@@ -155,6 +155,30 @@ export const SiteSettings: GlobalConfig = {
               ],
             },
             {
+              type: 'row',
+              fields: [
+                {
+                  name: 'gmsUrl',
+                  label: { vi: 'Link hệ thống GMS', en: 'GMS system link' },
+                  type: 'text',
+                  admin: {
+                    width: '50%',
+                    description: {
+                      vi: 'Hệ thống giám sát dữ liệu quan trắc bên ngoài. Hiện trên thanh trên cùng và chân trang.',
+                      en: 'External monitoring data system. Shown in the top bar and footer.',
+                    },
+                  },
+                },
+                {
+                  name: 'gmsLabel',
+                  label: { vi: 'Tên hiển thị', en: 'Label' },
+                  type: 'text',
+                  defaultValue: 'GMS System',
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
               name: 'offices',
               label: { vi: 'Văn phòng / địa chỉ', en: 'Offices' },
               type: 'array',

@@ -229,6 +229,7 @@ export interface Page {
     showStats?: boolean | null;
   };
   layout: (
+    | SolutionsBlock
     | ServicesGridBlock
     | ProductTabsBlock
     | FeaturedProjectsBlock
@@ -437,11 +438,6 @@ export interface FolderInterface {
 export interface Category {
   id: number;
   title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
   parent?: (number | null) | Category;
   breadcrumbs?:
     | {
@@ -451,6 +447,11 @@ export interface Category {
         id?: string | null;
       }[]
     | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -572,11 +573,6 @@ export interface ProductCategory {
   description?: string | null;
   image?: (number | null) | Media;
   showOnHome?: boolean | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
   parent?: (number | null) | ProductCategory;
   breadcrumbs?:
     | {
@@ -586,6 +582,11 @@ export interface ProductCategory {
         id?: string | null;
       }[]
     | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -597,7 +598,11 @@ export interface Partner {
   id: number;
   _order?: string | null;
   name: string;
-  logo: number | Media;
+  /**
+   * Optional: brands without a logo are shown as a text wordmark.
+   */
+  logo?: (number | null) | Media;
+  kind?: ('manufacturer' | 'partner') | null;
   /**
    * https://...
    */
@@ -726,6 +731,28 @@ export interface ProjectCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SolutionsBlock".
+ */
+export interface SolutionsBlock {
+  eyebrow?: string | null;
+  title?: string | null;
+  intro?: string | null;
+  style?: ('image' | 'numbered') | null;
+  items?:
+    | {
+        title: string;
+        text?: string | null;
+        image?: (number | null) | Media;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'solutions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ServicesGridBlock".
  */
 export interface ServicesGridBlock {
@@ -810,6 +837,7 @@ export interface PartnersStripBlock {
   title?: string | null;
   intro?: string | null;
   onlyDistributors?: boolean | null;
+  show?: ('all' | 'manufacturers' | 'partners') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'partnersStrip';
@@ -830,6 +858,8 @@ export interface ContactInfoBlock {
   blockType: 'contactInfo';
 }
 /**
+ * Website forms (contact, quote). Add a form to a page with the "Contact details + form" or "Form" block.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forms".
  */
@@ -1217,13 +1247,15 @@ export interface FormBlock {
   blockType: 'formBlock';
 }
 /**
+ * Send visitors from an old URL to a new page, e.g. after changing a slug or moving from an old site.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
   id: number;
   /**
-   * You will need to rebuild the website when changing this field.
+   * The old path, e.g. /old-product. The website updates after saving.
    */
   from: string;
   to?: {
@@ -1255,6 +1287,8 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * Requests sent through the website forms, newest first.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */
@@ -1272,7 +1306,7 @@ export interface FormSubmission {
   createdAt: string;
 }
 /**
- * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
+ * Generated automatically for the website search. It updates itself when products, services, projects or posts are created or edited; no need to edit it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "search".
@@ -1569,6 +1603,7 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        solutions?: T | SolutionsBlockSelect<T>;
         servicesGrid?: T | ServicesGridBlockSelect<T>;
         productTabs?: T | ProductTabsBlockSelect<T>;
         featuredProjects?: T | FeaturedProjectsBlockSelect<T>;
@@ -1596,6 +1631,27 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SolutionsBlock_select".
+ */
+export interface SolutionsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  style?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        url?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1658,6 +1714,7 @@ export interface PartnersStripBlockSelect<T extends boolean = true> {
   title?: T;
   intro?: T;
   onlyDistributors?: T;
+  show?: T;
   id?: T;
   blockName?: T;
 }
@@ -1843,8 +1900,6 @@ export interface ProductCategoriesSelect<T extends boolean = true> {
   description?: T;
   image?: T;
   showOnHome?: T;
-  generateSlug?: T;
-  slug?: T;
   parent?: T;
   breadcrumbs?:
     | T
@@ -1854,6 +1909,8 @@ export interface ProductCategoriesSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  generateSlug?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1966,8 +2023,6 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
-  generateSlug?: T;
-  slug?: T;
   parent?: T;
   breadcrumbs?:
     | T
@@ -1977,6 +2032,8 @@ export interface CategoriesSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  generateSlug?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1988,6 +2045,7 @@ export interface PartnersSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   logo?: T;
+  kind?: T;
   website?: T;
   country?: T;
   isDistributor?: T;
@@ -2416,6 +2474,11 @@ export interface SiteSetting {
     | null;
   email?: string | null;
   zaloPhone?: string | null;
+  /**
+   * External monitoring data system. Shown in the top bar and footer.
+   */
+  gmsUrl?: string | null;
+  gmsLabel?: string | null;
   offices?:
     | {
         name: string;
@@ -2669,6 +2732,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   email?: T;
   zaloPhone?: T;
+  gmsUrl?: T;
+  gmsLabel?: T;
   offices?:
     | T
     | {

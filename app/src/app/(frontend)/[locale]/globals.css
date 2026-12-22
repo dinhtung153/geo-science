@@ -19,6 +19,10 @@
   h6 {
     font-weight: unset;
     font-size: unset;
+    color: var(--heading);
+  }
+  .on-dark :where(h1, h2, h3, h4, h5, h6) {
+    color: #fff;
   }
 }
 
@@ -37,144 +41,155 @@
 @source inline("border-warning");
 @source inline("bg-warning/30");
 
+/*
+ * Breakpoints follow the brief: mobile < 768, tablet 768–1023, laptop 1024–1439, desktop ≥ 1440.
+ * Container widths: 1280 on laptop, 1360 on desktop.
+ */
 @theme {
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
-  --breakpoint-2xl: 86rem;
+  --breakpoint-2xl: 90rem;
   --font-sans: var(--font-body);
-  --font-display: var(--font-display-face);
+  --font-display: var(--font-body);
+  --font-mono: var(--font-body);
 }
 
 @layer utilities {
   .container {
     width: 100%;
     margin-inline: auto;
-    padding-inline: 1rem;
-  }
-
-  @variant sm {
-    .container {
-      max-width: var(--breakpoint-sm);
-    }
+    padding-inline: 1.25rem;
   }
 
   @variant md {
     .container {
-      max-width: var(--breakpoint-md);
       padding-inline: 2rem;
-    }
-  }
-
-  @variant lg {
-    .container {
-      max-width: var(--breakpoint-lg);
     }
   }
 
   @variant xl {
     .container {
-      max-width: var(--breakpoint-xl);
+      max-width: 80rem;
     }
   }
 
   @variant 2xl {
     .container {
-      max-width: var(--breakpoint-2xl);
+      max-width: 87rem;
+      padding-inline: 2.5rem;
     }
   }
 }
 
+/*
+ * Geo Science design tokens (see design-system/MASTER.md).
+ * Navy and engineering blue carry the brand; cyan is a highlight used on dark surfaces and for
+ * small indicators only (it fails contrast as text on white).
+ */
 :root {
-  /* Palette: ink #10222E, paper #F4F6F5, instrument blue #1D5C8A, signal amber #E8A317,
-     steel #5A6B74, grid #D5DDDB */
-  --ink: #10222e;
-  --paper: #f4f6f5;
-  --instrument: #1d5c8a;
-  --signal: #e8a317;
-  --steel: #5a6b74;
-  --grid: #d5dddb;
+  --navy-950: #071a2b;
+  --navy-900: #0b2236;
+  --ink: #102a43;
+  --navy-700: #1c3d5a;
+  --blue: #1769aa;
+  --blue-700: #115289;
+  --blue-50: #e8f1f9;
+  --cyan: #28b7c5;
+  --cyan-text: #0b7480;
+  --paper: #f4f7fa;
+  --slate: #334155;
+  --steel: #52627a;
+  --grid: #dce3ea;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
+  --background: #ffffff;
+  --foreground: var(--slate);
+  --heading: var(--ink);
   --card: #ffffff;
-  --card-foreground: var(--ink);
+  --card-foreground: var(--slate);
   --popover: #ffffff;
-  --popover-foreground: var(--ink);
-  --primary: var(--instrument);
+  --popover-foreground: var(--slate);
+  --primary: var(--blue);
   --primary-foreground: #ffffff;
-  --secondary: #e7eceb;
+  --secondary: var(--paper);
   --secondary-foreground: var(--ink);
-  --muted: #e9eeed;
+  --muted: var(--paper);
   --muted-foreground: var(--steel);
-  --accent: #e3edf4;
-  --accent-foreground: var(--instrument);
-  --destructive: oklch(57.7% 0.245 27.325deg);
-  --destructive-foreground: oklch(57.7% 0.245 27.325deg);
+  --accent: var(--blue-50);
+  --accent-foreground: var(--blue-700);
+  --destructive: #c62828;
+  --destructive-foreground: #c62828;
   --border: var(--grid);
-  --input: var(--grid);
-  --ring: var(--instrument);
-  --chart-1: var(--instrument);
-  --chart-2: var(--signal);
+  --input: #c5d0db;
+  --ring: var(--blue);
+  --chart-1: var(--blue);
+  --chart-2: var(--cyan);
   --chart-3: var(--steel);
   --chart-4: #4f8a6e;
-  --chart-5: #a8b5b2;
+  --chart-5: #a8b5c2;
   --radius: 0.25rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--instrument);
+  --sidebar-foreground: var(--slate);
+  --sidebar-primary: var(--blue);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--muted);
+  --sidebar-accent: var(--paper);
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--grid);
-  --sidebar-ring: var(--instrument);
-  --success: oklch(78% 0.08 200deg);
-  --warning: oklch(89% 0.1 75deg);
-  --error: oklch(75% 0.15 25deg);
+  --sidebar-ring: var(--blue);
+  --success: #e3f4ec;
+  --warning: #fdf3dc;
+  --error: #fdecec;
+
+  --header-h: 4.5rem;
 }
 
 [data-theme='dark'] {
-  --background: #0c1a23;
-  --foreground: #e6ecea;
-  --card: #132835;
-  --card-foreground: #e6ecea;
-  --popover: #132835;
-  --popover-foreground: #e6ecea;
-  --primary: #6fa8d4;
-  --primary-foreground: #0c1a23;
-  --secondary: #1b3342;
-  --secondary-foreground: #e6ecea;
-  --muted: #1b3342;
-  --muted-foreground: #9fb0b7;
-  --accent: #1b3342;
-  --accent-foreground: #e6ecea;
-  --destructive: oklch(39.6% 0.141 25.723deg);
-  --destructive-foreground: oklch(63.7% 0.237 25.331deg);
-  --border: #24404f;
-  --input: #24404f;
-  --ring: #6fa8d4;
-  --chart-1: #6fa8d4;
-  --chart-2: var(--signal);
-  --chart-3: #9fb0b7;
+  --background: #0b2236;
+  --foreground: #d5dee8;
+  --heading: #ffffff;
+  --card: #102a43;
+  --card-foreground: #d5dee8;
+  --popover: #102a43;
+  --popover-foreground: #d5dee8;
+  --primary: #5aa7e6;
+  --primary-foreground: #071a2b;
+  --secondary: #1c3d5a;
+  --secondary-foreground: #ffffff;
+  --muted: #102a43;
+  --muted-foreground: #9fb2c6;
+  --accent: #1c3d5a;
+  --accent-foreground: #ffffff;
+  --destructive: #ef9a9a;
+  --destructive-foreground: #ef9a9a;
+  --border: #23435f;
+  --input: #2c5070;
+  --ring: #5aa7e6;
+  --chart-1: #5aa7e6;
+  --chart-2: var(--cyan);
+  --chart-3: #9fb2c6;
   --chart-4: #7fbf9f;
   --chart-5: #4d6470;
-  --sidebar: #132835;
-  --sidebar-foreground: #e6ecea;
-  --sidebar-primary: #6fa8d4;
-  --sidebar-primary-foreground: #0c1a23;
-  --sidebar-accent: #1b3342;
-  --sidebar-accent-foreground: #e6ecea;
-  --sidebar-border: #24404f;
-  --sidebar-ring: #6fa8d4;
-  --success: oklch(28% 0.1 200deg);
-  --warning: oklch(35% 0.08 70deg);
-  --error: oklch(45% 0.1 25deg);
+  --sidebar: #102a43;
+  --sidebar-foreground: #d5dee8;
+  --sidebar-primary: #5aa7e6;
+  --sidebar-primary-foreground: #071a2b;
+  --sidebar-accent: #1c3d5a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #23435f;
+  --sidebar-ring: #5aa7e6;
+  --success: #12372a;
+  --warning: #3a2f12;
+  --error: #3d1717;
+  --cyan-text: var(--cyan);
+  --paper: #0e2740;
+  --blue-50: #163552;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -197,10 +212,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: 2px;
+  --radius-md: 3px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: 6px;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -212,10 +227,17 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
   --color-ink: var(--ink);
+  --color-navy-700: var(--navy-700);
+  --color-blue: var(--blue);
+  --color-blue-700: var(--blue-700);
+  --color-blue-50: var(--blue-50);
+  --color-cyan: var(--cyan);
+  --color-cyan-text: var(--cyan-text);
   --color-paper: var(--paper);
-  --color-instrument: var(--instrument);
-  --color-signal: var(--signal);
+  --color-slate: var(--slate);
   --color-steel: var(--steel);
   --color-grid: var(--grid);
 }
@@ -224,25 +246,66 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   body {
-    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
-    font-feature-settings: 'tnum' 0;
+    @apply bg-background text-foreground min-h-screen flex flex-col;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 3px solid var(--blue);
     outline-offset: 2px;
+  }
+  .on-dark :focus-visible,
+  [data-tone='dark'] :focus-visible {
+    outline-color: var(--cyan);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--cyan) 35%, transparent);
   }
 }
 
-/* Display type: condensed, tight, set solid */
+/* Headings: tight, confident, balanced line breaks (Vietnamese diacritics need a little air) */
 @utility font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.005em;
-  line-height: 1.02;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+
+/* Small uppercase labels (eyebrows, card categories, data labels) */
+@utility label-mono {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
 
 @utility figures {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Engineering grid: thin lines every 48px, faded at the edges */
+@utility bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@utility bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(16 42 67 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 42 67 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -252,10 +315,8 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-@layer base {
 }
 
 html {
@@ -270,18 +331,19 @@ html[data-theme='light'] {
 /* Home hero headline, set from the CMS rich text */
 .hero-copy h1 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.75rem, 6vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.01em;
-  margin-bottom: 1.25rem;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
   text-wrap: balance;
+  color: #fff;
 }
 .hero-copy p {
   font-size: 1.125rem;
-  line-height: 1.6;
-  color: rgb(255 255 255 / 0.82);
-  max-width: 34rem;
+  line-height: 1.65;
+  color: rgb(255 255 255 / 0.8);
+  max-width: 38rem;
 }
 
 /* The sensor trace draws itself once on load */
@@ -299,31 +361,78 @@ html[data-theme='light'] {
   }
 }
 
+/* Live-signal dot used next to "monitoring" labels */
+@keyframes signal-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.signal-ping {
+  animation: signal-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Section entrance: content is visible by default; JS adds .reveal-ready to animate in */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 .cta-copy h2,
 .cta-copy h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
   text-wrap: balance;
+  color: #fff;
 }
 .cta-copy p {
-  margin-top: 0.75rem;
-  color: rgb(255 255 255 / 0.85);
-  line-height: 1.6;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  color: rgb(255 255 255 / 0.8);
+  line-height: 1.65;
 }
 
-/* Headings inside CMS rich text use the display face */
-.prose :where(h2, h3) {
+/* Rich text: headings use the display settings and heading colour */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--heading);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--heading);
+  --tw-prose-bullets: var(--cyan-text);
+  --tw-prose-counters: var(--steel);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+.prose :where(h2, h3, h4) {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .prose :where(h2) {
-  font-size: 1.875rem;
-  line-height: 1.1;
+  font-size: 1.625rem;
+  line-height: 1.2;
 }
 .prose :where(h3) {
-  font-size: 1.5rem;
-  line-height: 1.15;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.prose :where(img) {
+  border-radius: 4px;
 }

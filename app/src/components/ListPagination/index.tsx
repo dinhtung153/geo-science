@@ -28,12 +28,12 @@ export const ListPagination: React.FC<{
     (p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1,
   )
 
-  const itemClass = 'flex h-10 min-w-10 items-center justify-center border border-border px-3 text-sm'
+  const itemClass = 'figures flex h-11 min-w-11 items-center justify-center rounded-sm border border-border bg-card px-3 text-sm font-semibold text-heading transition-colors'
 
   return (
-    <nav aria-label={labels.page} className="mt-12 flex flex-wrap items-center gap-2">
+    <nav aria-label={labels.page} className="mt-12 flex flex-wrap items-center justify-center gap-2">
       {page > 1 && (
-        <Link className={cn(itemClass, 'hover:border-primary')} href={href(page - 1)} rel="prev">
+        <Link className={cn(itemClass, 'hover:border-primary hover:text-primary')} href={href(page - 1)} rel="prev">
           {labels.previous}
         </Link>
       )}
@@ -41,18 +41,18 @@ export const ListPagination: React.FC<{
         <React.Fragment key={p}>
           {i > 0 && p - pages[i - 1] > 1 && <span className="px-1 text-muted-foreground">…</span>}
           {p === page ? (
-            <span aria-current="page" className={cn(itemClass, 'border-primary bg-primary font-semibold text-primary-foreground')}>
+            <span aria-current="page" className={cn(itemClass, 'border-primary bg-primary text-primary-foreground')}>
               {p}
             </span>
           ) : (
-            <Link className={cn(itemClass, 'hover:border-primary')} href={href(p)}>
+            <Link className={cn(itemClass, 'hover:border-primary hover:text-primary')} href={href(p)}>
               {p}
             </Link>
           )}
         </React.Fragment>
       ))}
       {page < totalPages && (
-        <Link className={cn(itemClass, 'hover:border-primary')} href={href(page + 1)} rel="next">
+        <Link className={cn(itemClass, 'hover:border-primary hover:text-primary')} href={href(page + 1)} rel="next">
           {labels.next}
         </Link>
       )}

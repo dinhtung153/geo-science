@@ -28,6 +28,8 @@ export const Number: React.FC<
         defaultValue={defaultValue}
         id={name}
         type="number"
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
+        aria-invalid={errors[name] ? true : undefined}
         {...register(name, { required })}
       />
       {errors[name] && <Error name={name} />}

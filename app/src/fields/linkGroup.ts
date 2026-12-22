@@ -13,6 +13,7 @@ type LinkGroupType = (options?: {
 export const linkGroup: LinkGroupType = ({ appearances, overrides = {} } = {}) => {
   const generatedLinkGroup: Field = {
     name: 'links',
+    label: { vi: 'Nút / liên kết', en: 'Links' },
     type: 'array',
     fields: [
       link({

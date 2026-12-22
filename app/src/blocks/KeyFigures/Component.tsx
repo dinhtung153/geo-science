@@ -13,14 +13,14 @@ export const KeyFiguresBlock: React.FC<Props & { locale?: Locale }> = async ({ t
   if (stats.length === 0) return null
 
   return (
-    <section className="py-16">
+    <section className="py-16 md:py-20">
       <div className="container">
         <SectionHeader intro={intro} title={title} />
-        <dl className="grid grid-cols-2 border-t border-border md:grid-cols-4">
+        <dl className="grid grid-cols-2 overflow-hidden rounded-sm border border-border bg-card md:grid-cols-4" data-reveal>
           {stats.map((stat, i) => (
-            <div className="flex flex-col-reverse border-b border-border py-6 pr-4 md:border-b-0" key={stat.id ?? i}>
+            <div className="flex flex-col-reverse gap-2 border-border p-6 max-md:[&:nth-child(n+3)]:border-t max-md:[&:nth-child(even)]:border-l md:p-8 md:border-l md:first:border-l-0" key={stat.id ?? i}>
               <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
-              <dd className="figures font-display text-5xl font-semibold text-primary">{stat.value}</dd>
+              <dd className="figures font-display text-4xl font-extrabold text-heading md:text-5xl">{stat.value}</dd>
             </div>
           ))}
         </dl>

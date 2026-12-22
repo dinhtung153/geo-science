@@ -20,7 +20,7 @@ export const Partners: CollectionConfig = {
   admin: {
     group: { vi: 'Nội dung', en: 'Content' },
     useAsTitle: 'name',
-    defaultColumns: ['name', 'logo', 'isDistributor', 'website'],
+    defaultColumns: ['name', 'logo', 'kind', 'isDistributor', 'website'],
   },
   fields: [
     {
@@ -34,7 +34,22 @@ export const Partners: CollectionConfig = {
       label: { vi: 'Logo', en: 'Logo' },
       type: 'upload',
       relationTo: 'media',
-      required: true,
+      admin: {
+        description: {
+          vi: 'Không bắt buộc: hãng chưa có logo sẽ hiện tên dạng chữ.',
+          en: 'Optional: brands without a logo are shown as a text wordmark.',
+        },
+      },
+    },
+    {
+      name: 'kind',
+      label: { vi: 'Loại', en: 'Type' },
+      type: 'select',
+      defaultValue: 'partner',
+      options: [
+        { label: { vi: 'Hãng sản xuất thiết bị', en: 'Manufacturer' }, value: 'manufacturer' },
+        { label: { vi: 'Đối tác, khách hàng', en: 'Partner or client' }, value: 'partner' },
+      ],
     },
     {
       name: 'website',

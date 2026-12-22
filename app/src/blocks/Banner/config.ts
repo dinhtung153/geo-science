@@ -11,13 +11,14 @@ export const Banner: Block = {
   fields: [
     {
       name: 'style',
+      label: { vi: 'Kiểu', en: 'Style' },
       type: 'select',
       defaultValue: 'info',
       options: [
-        { label: 'Info', value: 'info' },
-        { label: 'Warning', value: 'warning' },
-        { label: 'Error', value: 'error' },
-        { label: 'Success', value: 'success' },
+        { label: { vi: 'Thông tin', en: 'Info' }, value: 'info' },
+        { label: { vi: 'Cảnh báo', en: 'Warning' }, value: 'warning' },
+        { label: { vi: 'Lỗi', en: 'Error' }, value: 'error' },
+        { label: { vi: 'Thành công', en: 'Success' }, value: 'success' },
       ],
       required: true,
     },
@@ -34,4 +35,8 @@ export const Banner: Block = {
     },
   ],
   interfaceName: 'BannerBlock',
+  labels: {
+    singular: { vi: 'Hộp thông báo', en: 'Banner' },
+    plural: { vi: 'Hộp thông báo', en: 'Banner' },
+  },
 }

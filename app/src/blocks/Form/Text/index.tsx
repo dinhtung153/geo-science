@@ -25,7 +25,14 @@ export const Text: React.FC<
           </span>
         )}
       </Label>
-      <Input defaultValue={defaultValue} id={name} type="text" {...register(name, { required })} />
+      <Input
+        autoComplete={/phone/i.test(name) ? 'tel' : /name/i.test(name) ? 'name' : /company/i.test(name) ? 'organization' : undefined}
+        defaultValue={defaultValue}
+        id={name}
+        inputMode={/phone/i.test(name) ? 'tel' : undefined}
+        type={/phone/i.test(name) ? 'tel' : 'text'} aria-describedby={errors[name] ? `${name}-error` : undefined}
+        aria-invalid={errors[name] ? true : undefined}
+        {...register(name, { required, ...(/phone/i.test(name) ? { pattern: /^[+()\d\s.-]{8,20}$/ } : {}) })} />
       {errors[name] && <Error name={name} />}
     </Width>
   )

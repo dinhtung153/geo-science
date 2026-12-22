@@ -33,12 +33,14 @@ export const Media: CollectionConfig = {
   fields: [
     {
       name: 'alt',
+      label: { vi: 'Mô tả ảnh (alt)', en: 'Alt text' },
       type: 'text',
       localized: true,
       //required: true,
     },
     {
       name: 'caption',
+      label: { vi: 'Chú thích', en: 'Caption' },
       type: 'richText',
       localized: true,
       editor: lexicalEditor({

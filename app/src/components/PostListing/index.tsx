@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/config'
 import { ListPagination } from '@/components/ListPagination'
 import Link from '@/components/LocaleLink'
 import { Media } from '@/components/Media'
+import { PostMeta } from '@/blocks/LatestPosts/Component'
 import { PageHeader, type Crumb } from '@/components/PageHeader'
 import { fill, getDictionary } from '@/i18n/dictionary'
 import { getPayloadClient } from '@/utilities/catalog'
@@ -53,8 +54,8 @@ export const PostListing: React.FC<{
 
   const pill = (isActive: boolean) =>
     cn(
-      'inline-flex h-9 items-center rounded-sm border px-4 text-sm font-medium',
-      isActive ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary',
+      'inline-flex min-h-10 items-center rounded-sm border px-3.5 text-sm font-semibold transition-colors',
+      isActive ? 'border-primary bg-primary text-white' : 'border-border bg-card text-heading hover:border-primary hover:text-primary',
     )
 
   return (
@@ -62,7 +63,7 @@ export const PostListing: React.FC<{
       <PageHeader crumbs={crumbs} title={active?.title || t.posts} />
       <div className="container py-12 lg:py-16">
         {categories.length > 0 && (
-          <nav aria-label={t.categories} className="mb-8 flex flex-wrap gap-2">
+          <nav aria-label={t.categories} className="mb-6 flex flex-wrap gap-2">
             <Link aria-current={!active ? 'page' : undefined} className={pill(!active)} href="/posts">
               {t.posts}
             </Link>
@@ -79,31 +80,34 @@ export const PostListing: React.FC<{
           </nav>
         )}
 
-        <p className="figures mb-2 text-sm text-muted-foreground">{fill(t.postCount, { n: result.totalDocs })}</p>
+        <p className="figures mb-6 text-sm text-muted-foreground">{fill(t.postCount, { n: result.totalDocs })}</p>
 
         {result.docs.length === 0 ? (
-          <p className="py-8 text-muted-foreground">{t.noItemsYet}</p>
+          <p className="rounded-sm border border-dashed border-input bg-paper p-8 text-heading">{t.noItemsYet}</p>
         ) : (
-          <ul className="max-w-4xl divide-y divide-border border-b border-border">
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {result.docs.map((post) => {
               const image = post.heroImage || post.meta?.image
               return (
-                <li key={post.id}>
-                  <Link className="group grid gap-5 py-6 sm:grid-cols-[14rem_1fr]" href={`/posts/${post.slug}`}>
+                <li data-reveal key={post.id}>
+                  <Link className="group block" href={`/posts/${post.slug}`}>
                     <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-muted">
                       {image && typeof image === 'object' && (
-                        <Media fill imgClassName="object-cover" resource={image} size="(min-width: 640px) 224px, 100vw" />
+                        <Media
+                          fill
+                          imgClassName="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                          resource={image}
+                          size="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        />
                       )}
                     </div>
-                    <div>
-                      <time className="figures text-sm text-muted-foreground" dateTime={post.publishedAt || undefined}>
-                        {formatDate(post.publishedAt, locale)}
-                      </time>
-                      <h2 className="mt-1 text-xl font-semibold leading-snug group-hover:text-primary">{post.title}</h2>
-                      {post.meta?.description && (
-                        <p className="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">{post.meta.description}</p>
-                      )}
+                    <div className="mt-4">
+                      <PostMeta locale={locale} post={post} />
                     </div>
+                    <h2 className="mt-2 text-lg font-bold leading-snug text-heading group-hover:text-primary">{post.title}</h2>
+                    {post.meta?.description && (
+                      <p className="mt-2 line-clamp-3 leading-relaxed text-muted-foreground">{post.meta.description}</p>
+                    )}
                   </Link>
                 </li>
               )
