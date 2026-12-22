@@ -372,7 +372,7 @@ export const MobileNav: React.FC<{
         aria-label={t.menu}
         aria-modal="true"
         className={cn(
-          'absolute right-0 top-0 flex h-full w-[22rem] max-w-[88vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-navy-900',
+          'absolute right-0 top-0 flex h-full w-[22rem] max-w-[88vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
         role="dialog"

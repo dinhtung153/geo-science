@@ -76,7 +76,7 @@ export const PartnersStripBlock: React.FC<Props & { locale?: Locale }> = async (
         {showMakers && (
           <div data-reveal>
             <h3 className="label-mono mb-4 text-muted-foreground">{vi ? 'Hãng sản xuất thiết bị' : 'Manufacturers'}</h3>
-            <ul className="grid grid-cols-2 overflow-hidden rounded-sm border-l border-t border-border bg-white sm:grid-cols-3 lg:grid-cols-5 dark:bg-navy-900">
+            <ul className="grid grid-cols-2 overflow-hidden rounded-sm border-l border-t border-border bg-white sm:grid-cols-3 lg:grid-cols-5">
               {manufacturers.map((partner) => (
                 <li className="border-b border-r border-border" key={partner.id}>
                   <Cell className="min-h-36" partner={partner}>
@@ -99,7 +99,7 @@ export const PartnersStripBlock: React.FC<Props & { locale?: Locale }> = async (
         {showPartners && (
           <div className={cn(showMakers && 'mt-12')} data-reveal>
             <h3 className="label-mono mb-4 text-muted-foreground">{vi ? 'Đối tác và khách hàng' : 'Partners and clients'}</h3>
-            <ul className="grid grid-cols-2 overflow-hidden rounded-sm border-l border-t border-border bg-white sm:grid-cols-3 lg:grid-cols-5 dark:bg-navy-900">
+            <ul className="grid grid-cols-2 overflow-hidden rounded-sm border-l border-t border-border bg-white sm:grid-cols-3 lg:grid-cols-5">
               {partners.map((partner) => (
                 <li className="border-b border-r border-border" key={partner.id}>
                   <Cell className="min-h-28" partner={partner}>

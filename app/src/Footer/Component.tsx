@@ -7,7 +7,6 @@ import Link from '@/components/LocaleLink'
 import { SiteLogo } from '@/components/SiteLogo'
 import { SocialLinks } from '@/components/SocialLinks'
 import { getDictionary } from '@/i18n/dictionary'
-import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { formatCopyright, telHref } from '@/utilities/contactLinks'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 
@@ -125,7 +124,6 @@ export async function Footer({ locale }: { locale: Locale }) {
             {(footer.navItems || []).map(({ link }, i) => (
               <CMSLink className="hover:text-white" key={i} {...link} />
             ))}
-            <ThemeSelector />
           </div>
         </div>
       </div>

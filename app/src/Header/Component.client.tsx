@@ -83,7 +83,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ navItems, settings }
       {/* Main bar */}
       <header
         className={cn(
-          'sticky top-0 z-40 border-b bg-white/95 backdrop-blur-sm transition-shadow duration-200 supports-[backdrop-filter]:bg-white/90 dark:bg-navy-900/95',
+          'sticky top-0 z-40 border-b bg-white/95 backdrop-blur-sm transition-shadow duration-200 supports-[backdrop-filter]:bg-white/90',
           scrolled ? 'border-transparent shadow-[0_1px_0_var(--grid),0_8px_24px_-12px_rgb(16_42_67/0.18)]' : 'border-border',
         )}
       >

@@ -131,7 +131,7 @@ export const HomeHero: React.FC<Page['hero'] & { locale: Locale }> = async ({
       {stats.length > 0 && (
         <div className="relative z-10">
           <div className="container">
-            <dl className="-mt-24 grid grid-cols-2 border border-border bg-white text-heading shadow-[0_24px_60px_-30px_rgb(7_26_43/0.45)] md:-mt-28 lg:grid-cols-4 dark:bg-navy-900">
+            <dl className="-mt-24 grid grid-cols-2 border border-border bg-white text-heading shadow-[0_24px_60px_-30px_rgb(7_26_43/0.45)] md:-mt-28 lg:grid-cols-4">
               {stats.map((stat, i) => (
                 <div
                   className="flex flex-col-reverse gap-2 border-border p-5 max-lg:[&:nth-child(n+3)]:border-t max-lg:[&:nth-child(even)]:border-l sm:p-6 md:p-8 lg:border-l lg:first:border-l-0"

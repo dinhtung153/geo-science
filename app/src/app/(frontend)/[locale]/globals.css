@@ -319,15 +319,6 @@
   }
 }
 
-html {
-  opacity: 0;
-}
-
-html[data-theme='dark'],
-html[data-theme='light'] {
-  opacity: initial;
-}
-
 /* Home hero headline, set from the CMS rich text */
 .hero-copy h1 {
   font-family: var(--font-display);
