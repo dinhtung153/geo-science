@@ -1,0 +1,10 @@
+# Never upload local environment files or logs with `vercel deploy`
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+dev.log
+**/node_modules
+**/.next
