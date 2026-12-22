@@ -57,6 +57,36 @@ Chạy trong thư mục `app/`.
 | `pnpm generate:types` | Sinh lại `src/payload-types.ts` sau khi sửa collection, global hoặc block |
 | `pnpm generate:importmap` | Sinh lại import map của trang quản trị sau khi thêm component tùy biến |
 
+## Deploy lên Vercel
+
+Trên Vercel, dữ liệu nằm ở Postgres của Neon, còn ảnh và tệp nằm ở Vercel Blob. Ở máy, khi không có
+`BLOB_READ_WRITE_TOKEN`, ảnh vẫn lưu trên ổ đĩa như cũ. Lúc build, Vercel chạy `pnpm run ci` (khai báo trong
+`app/vercel.json`). Lệnh này chạy migration trong `app/src/migrations` để tạo hoặc cập nhật bảng, rồi mới build Next.js.
+
+**Lần đầu:**
+
+1. Trên vercel.com, chọn **Add New → Project** rồi import repo GitHub này. Đặt **Root Directory** là `app`.
+2. Trong project vừa tạo, vào **Storage**:
+   - Thêm **Neon** (Postgres). Vercel tự thêm biến `DATABASE_URL`.
+   - Thêm **Blob**. Vercel tự thêm biến `BLOB_READ_WRITE_TOKEN`.
+3. Vào **Settings → Environment Variables**, thêm `PAYLOAD_SECRET`, `CRON_SECRET` và `PREVIEW_SECRET`. Mỗi biến là
+   một chuỗi ngẫu nhiên dài, khác với chuỗi dùng ở máy.
+4. Deploy. Lần build này sẽ tạo bảng trong database Neon, và website lúc này còn trống.
+5. Nạp nội dung vào Neon và Blob, chạy từ máy trong thư mục `app/`. Lấy hai giá trị từ trang Environment Variables
+   của project:
+   ```bash
+   DATABASE_URL="<DATABASE_URL của Neon>" BLOB_READ_WRITE_TOKEN="<token Blob>" pnpm seed:geoscience
+   DATABASE_URL="<DATABASE_URL của Neon>" BLOB_READ_WRITE_TOKEN="<token Blob>" pnpm media:folders
+   ```
+6. Bấm **Redeploy**, vì các trang được dựng sẵn lúc build. Sau đó vào `/admin` trên domain Vercel để tạo tài khoản
+   quản trị.
+
+**Các lần sau:** push lên GitHub là Vercel tự build lại. Sửa nội dung trong trang quản trị sẽ tự cập nhật website,
+không cần deploy lại.
+
+**Khi sửa collection, field hoặc block:** chạy `pnpm payload migrate:create <tên>` để tạo migration mới, rồi commit
+file này cùng thay đổi code.
+
 ## Nội dung được quản lý ở đâu
 
 Trong trang quản trị, thanh bên trái được nhóm theo công việc:
