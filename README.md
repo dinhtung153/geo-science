@@ -75,9 +75,13 @@ Trên Vercel, dữ liệu nằm ở Postgres của Neon, còn ảnh và tệp n�
 5. Nạp nội dung vào Neon và Blob, chạy từ máy trong thư mục `app/`. Lấy hai giá trị từ trang Environment Variables
    của project:
    ```bash
-   DATABASE_URL="<DATABASE_URL của Neon>" BLOB_READ_WRITE_TOKEN="<token Blob>" pnpm seed:geoscience
-   DATABASE_URL="<DATABASE_URL của Neon>" BLOB_READ_WRITE_TOKEN="<token Blob>" pnpm media:folders
+   NODE_ENV=production DATABASE_URL="<DATABASE_URL của Neon>" BLOB_READ_WRITE_TOKEN="<token Blob>" pnpm seed:geoscience
+   NODE_ENV=production DATABASE_URL="<DATABASE_URL của Neon>" BLOB_READ_WRITE_TOKEN="<token Blob>" pnpm media:folders
    ```
+
+   **Phải có `NODE_ENV=production`.** Thiếu nó, Payload chạy ở chế độ dev và tự đồng bộ cấu trúc bảng lên database
+   production, rồi ghi một dòng `dev` vào bảng `payload_migrations`. Khi đó lần build sau sẽ dừng ở câu hỏi
+   "data loss will occur". Nếu lỡ gặp, xóa dòng có `name = 'dev'` trong `payload_migrations` rồi deploy lại.
 6. Bấm **Redeploy**, vì các trang được dựng sẵn lúc build. Sau đó vào `/admin` trên domain Vercel để tạo tài khoản
    quản trị.
 
