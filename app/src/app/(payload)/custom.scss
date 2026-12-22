@@ -1,0 +1,15 @@
+// Dashboard breadcrumb: Payload renders "Bảng điều khiển" as a dropdown offering "Edit dashboard" and
+// "Reset layout". Payload has no option to turn those off, so the dropdown is shown as plain text instead.
+.dashboard-breadcrumb-select {
+  pointer-events: none;
+
+  // Its hidden input would still take keyboard focus and open the menu with the arrow keys
+  input {
+    visibility: hidden;
+  }
+
+  .rs__indicators,
+  .rs__menu {
+    display: none !important;
+  }
+}
