@@ -1,6 +1,7 @@
 import type { Metadata } from 'next/types'
 import React from 'react'
 
+import { Highlight } from '@/components/Highlight'
 import Link from '@/components/LocaleLink'
 import { Media } from '@/components/Media'
 import { PageHeader } from '@/components/PageHeader'
@@ -85,9 +86,13 @@ export default async function SearchPage({ params, searchParams }: Args) {
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-muted-foreground">{typeLabels[collection]}</p>
-                      <h2 className="mt-1 font-semibold leading-snug group-hover:text-primary">{result.title}</h2>
+                      <h2 className="mt-1 font-semibold leading-snug group-hover:text-primary">
+                        <Highlight query={query} text={result.title || ''} />
+                      </h2>
                       {result.meta?.description && (
-                        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{result.meta.description}</p>
+                        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                          <Highlight query={query} text={result.meta.description} />
+                        </p>
                       )}
                     </div>
                   </Link>
