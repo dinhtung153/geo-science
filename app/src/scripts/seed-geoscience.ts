@@ -63,7 +63,9 @@ type Content = {
 }
 
 const SITE = 'https://geo-science.com.vn'
-const ctx = { context: { disableRevalidate: true } }
+// A fresh context per call: the cloud-storage plugin sets flags on req.context while it
+// uploads, so a shared object makes concurrent uploads skip the storage adapter
+const ctx = () => ({ context: { disableRevalidate: true } as Record<string, unknown> })
 
 const contentCollections: CollectionSlug[] = [
   'pages',
@@ -167,8 +169,8 @@ const main = async () => {
   }
   if (force) {
     // Redirects reference documents, so they go first
-    await payload.delete({ collection: 'redirects', where: {}, ...ctx })
-    for (const collection of contentCollections) await payload.delete({ collection, where: {}, ...ctx })
+    await payload.delete({ collection: 'redirects', where: {}, ...ctx() })
+    for (const collection of contentCollections) await payload.delete({ collection, where: {}, ...ctx() })
     console.log('Deleted existing content')
   }
 
@@ -186,7 +188,7 @@ const main = async () => {
           collection: 'media',
           data: { alt: alt.slice(0, 250) },
           file: { data: file.data, mimetype: mimeOf(file.ext), name, size: file.data.length },
-          ...ctx,
+          ...ctx(),
         })
         id = doc.id as number
       } catch (err) {
@@ -249,9 +251,9 @@ const main = async () => {
         isDistributor: Boolean(seed.distributor),
         country: seed.country?.[0],
       },
-      ...ctx,
+      ...ctx(),
     })
-    if (seed.country) await update({ collection: 'partners', id: doc.id, locale: 'en', data: { country: seed.country[1] }, ...ctx })
+    if (seed.country) await update({ collection: 'partners', id: doc.id, locale: 'en', data: { country: seed.country[1] }, ...ctx() })
     partnerByName.set(seed.name.split(' – ')[0], doc.id)
   }
 
@@ -264,18 +266,18 @@ const main = async () => {
       collection: 'product-categories',
       locale: 'vi',
       data: { title: group.vi, slug: fixSlug(group.slug), showOnHome: i < 4 },
-      ...ctx,
+      ...ctx(),
     })
-    await update({ collection: 'product-categories', id: parent.id, locale: 'en', data: { title: group.en }, ...ctx })
+    await update({ collection: 'product-categories', id: parent.id, locale: 'en', data: { title: group.en }, ...ctx() })
     categoryBySlug.set(group.slug, parent.id)
     for (const child of group.children) {
       const doc = await create({
         collection: 'product-categories',
         locale: 'vi',
         data: { title: child.vi, slug: child.slug, parent: parent.id },
-        ...ctx,
+        ...ctx(),
       })
-      await update({ collection: 'product-categories', id: doc.id, locale: 'en', data: { title: child.en }, ...ctx })
+      await update({ collection: 'product-categories', id: doc.id, locale: 'en', data: { title: child.en }, ...ctx() })
       categoryBySlug.set(child.slug, doc.id)
     }
   }
@@ -315,7 +317,7 @@ const main = async () => {
         overview: fromBlocks(product.blocks),
         documents: datasheet ? [{ label: 'Datasheet', file: datasheet }] : [],
       },
-      ...ctx,
+      ...ctx(),
     })
     productBySlug.set(product.slug, doc.id)
   }
@@ -387,14 +389,14 @@ const main = async () => {
         showOnHome: Boolean(summary),
         content: fromBlocks(service.blocks),
       },
-      ...ctx,
+      ...ctx(),
     })
     await update({
       collection: 'services',
       id: doc.id,
       locale: 'en',
       data: { title: serviceEn[service.slug] || sentenceCase(service.title), ...(summary ? { excerpt: summary[1] } : {}) },
-      ...ctx,
+      ...ctx(),
     })
     serviceBySlug.set(service.slug, doc.id)
   }
@@ -420,8 +422,8 @@ const main = async () => {
   ]
   const typeBySlug = new Map<string, number>()
   for (const [slug, vi, en] of projectTypes) {
-    const doc = await create({ collection: 'project-categories', locale: 'vi', data: { title: vi, slug }, ...ctx })
-    await update({ collection: 'project-categories', id: doc.id, locale: 'en', data: { title: en }, ...ctx })
+    const doc = await create({ collection: 'project-categories', locale: 'vi', data: { title: vi, slug }, ...ctx() })
+    await update({ collection: 'project-categories', id: doc.id, locale: 'en', data: { title: en }, ...ctx() })
     typeBySlug.set(slug, doc.id)
   }
   const servicesForType: Record<string, string[]> = {
@@ -462,7 +464,7 @@ const main = async () => {
         ),
         publishedAt: new Date(Date.now() - i * 86400000).toISOString(),
       },
-      ...ctx,
+      ...ctx(),
     })
     projectBySlug.set(project.slug, doc.id)
   }
@@ -478,8 +480,8 @@ const main = async () => {
   ]
   const postCatBySlug = new Map<string, number>()
   for (const [slug, vi, en] of postCategories) {
-    const doc = await create({ collection: 'categories', locale: 'vi', data: { title: vi, slug }, ...ctx })
-    await update({ collection: 'categories', id: doc.id, locale: 'en', data: { title: en }, ...ctx })
+    const doc = await create({ collection: 'categories', locale: 'vi', data: { title: vi, slug }, ...ctx() })
+    await update({ collection: 'categories', id: doc.id, locale: 'en', data: { title: en }, ...ctx() })
     postCatBySlug.set(slug, doc.id)
   }
   const toIso = (d: string | null) => {
@@ -502,7 +504,7 @@ const main = async () => {
         meta: { description: post.excerpt ?? undefined, image },
         content: fromBlocks(post.blocks) || richText(p(post.excerpt || post.title)),
       },
-      ...ctx,
+      ...ctx(),
     })
   }
 
@@ -562,7 +564,7 @@ const main = async () => {
           },
         ],
       },
-      ...ctx,
+      ...ctx(),
     })
   }
   const formVi = await quoteForm('vi')
@@ -715,9 +717,9 @@ const main = async () => {
     collection: 'pages',
     locale: 'vi',
     data: { title: 'Trang chủ', slug: 'home', _status: 'published', hero: heroFor('vi'), layout: homeLayout('vi') },
-    ...ctx,
+    ...ctx(),
   })
-  await update({ collection: 'pages', id: home.id, locale: 'en', data: { title: 'Home', hero: heroFor('en'), layout: homeLayout('en') }, ...ctx })
+  await update({ collection: 'pages', id: home.id, locale: 'en', data: { title: 'Home', hero: heroFor('en'), layout: homeLayout('en') }, ...ctx() })
 
   // ---------- About page (text from geo-science.com.vn/gioi-thieu.htm) ----------
   const aboutLayout = (lang: 'vi' | 'en') => {
@@ -825,7 +827,7 @@ const main = async () => {
       hero: { type: 'mediumImpact', media: aboutImage, richText: richText(node('heading', [textNode('Giới thiệu Geo Science')], { tag: 'h1' }), p('Thiết bị quan trắc địa kỹ thuật và môi trường, thành viên của Geotech Science Taiwan.')) },
       layout: aboutLayout('vi'),
     },
-    ...ctx,
+    ...ctx(),
   })
   await update({
     collection: 'pages',
@@ -836,7 +838,7 @@ const main = async () => {
       hero: { type: 'mediumImpact', media: aboutImage, richText: richText(node('heading', [textNode('About Geo Science')], { tag: 'h1' }), p('Geotechnical and environmental monitoring instruments, part of Geotech Science Taiwan.')) },
       layout: aboutLayout('en'),
     },
-    ...ctx,
+    ...ctx(),
   })
 
   // ---------- Contact page ----------
@@ -855,9 +857,9 @@ const main = async () => {
     collection: 'pages',
     locale: 'vi',
     data: { title: 'Liên hệ', slug: 'contact', _status: 'published', hero: { type: 'none' }, layout: contactLayout('vi') },
-    ...ctx,
+    ...ctx(),
   })
-  await update({ collection: 'pages', id: contact.id, locale: 'en', data: { title: 'Contact', hero: { type: 'none' }, layout: contactLayout('en') }, ...ctx })
+  await update({ collection: 'pages', id: contact.id, locale: 'en', data: { title: 'Contact', hero: { type: 'none' }, layout: contactLayout('en') }, ...ctx() })
 
   // ---------- Site settings (contact details from geo-science.com.vn) ----------
   console.log('Updating site settings and menus...')
@@ -906,7 +908,7 @@ const main = async () => {
       ],
       copyright: '© {year} Công ty TNHH Geo Science. Bảo lưu mọi quyền.',
     },
-    ...ctx,
+    ...ctx(),
   })
   const settingsVi = await payload.findGlobal({ slug: 'site-settings', locale: 'vi', depth: 0 })
   await payload.updateGlobal({
@@ -935,7 +937,7 @@ const main = async () => {
       ],
       copyright: '© {year} Geo Science Co., Ltd. All rights reserved.',
     },
-    ...ctx,
+    ...ctx(),
   })
 
   const nav = (lang: 'vi' | 'en') => {
@@ -950,8 +952,8 @@ const main = async () => {
       link(vi ? 'Liên hệ' : 'Contact', '/contact'),
     ]
   }
-  await payload.updateGlobal({ slug: 'header', locale: 'vi', data: { navItems: nav('vi') } as any, ...ctx })
-  await payload.updateGlobal({ slug: 'header', locale: 'en', data: { navItems: nav('en') } as any, ...ctx })
+  await payload.updateGlobal({ slug: 'header', locale: 'vi', data: { navItems: nav('vi') } as any, ...ctx() })
+  await payload.updateGlobal({ slug: 'header', locale: 'en', data: { navItems: nav('en') } as any, ...ctx() })
 
   const footer = (lang: 'vi' | 'en') => {
     const vi = lang === 'vi'
@@ -990,8 +992,8 @@ const main = async () => {
       navItems: [],
     }
   }
-  await payload.updateGlobal({ slug: 'footer', locale: 'vi', data: footer('vi') as any, ...ctx })
-  await payload.updateGlobal({ slug: 'footer', locale: 'en', data: footer('en') as any, ...ctx })
+  await payload.updateGlobal({ slug: 'footer', locale: 'vi', data: footer('vi') as any, ...ctx() })
+  await payload.updateGlobal({ slug: 'footer', locale: 'en', data: footer('en') as any, ...ctx() })
 
   const missing = [...mediaByUrl.entries()].filter(([, id]) => id === null).map(([u]) => u)
   console.log(`Geo Science content loaded: ${productBySlug.size} products, ${projectBySlug.size} projects, ${serviceBySlug.size} services, ${content.posts.length} posts, ${mediaByUrl.size - missing.length} files.`)

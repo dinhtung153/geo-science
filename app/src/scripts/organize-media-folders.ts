@@ -18,7 +18,9 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-const ctx = { context: { disableRevalidate: true } }
+// A fresh context per call: the cloud-storage plugin sets flags on req.context while it
+// uploads, so a shared object makes concurrent uploads skip the storage adapter
+const ctx = () => ({ context: { disableRevalidate: true } as Record<string, unknown> })
 
 const idOf = (v: unknown): number | null =>
   typeof v === 'number' ? v : v && typeof v === 'object' && 'id' in v ? (v as { id: number }).id : null
@@ -59,7 +61,7 @@ const main = async () => {
     const doc = await payload.create({
       collection: 'payload-folders',
       data: { name, folder: parent ?? null, folderType: ['media'] } as any,
-      ...ctx,
+      ...ctx(),
     })
     folders.push(doc)
     return doc.id as number
@@ -128,7 +130,7 @@ const main = async () => {
   for (const media of allMedia) {
     const target = assignment.get(media.id)
     if (target && idOf(media.folder) !== target) {
-      await payload.update({ collection: 'media', id: media.id, data: { folder: target } as any, ...ctx })
+      await payload.update({ collection: 'media', id: media.id, data: { folder: target } as any, ...ctx() })
       moved++
     }
   }

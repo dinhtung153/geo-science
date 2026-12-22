@@ -19,6 +19,7 @@
     "seed:demo": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-demo.ts",
     "seed:geoscience": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-geoscience.ts",
     "seed:geoscience:force": "cross-env SEED_FORCE=1 NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-geoscience.ts",
+    "media:repair-blob": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/repair-blob-media.ts",
     "media:folders": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/organize-media-folders.ts",
     "seed:demo:force": "cross-env SEED_FORCE=1 NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-demo.ts",
     "reinstall": "cross-env NODE_OPTIONS=--no-deprecation rm -rf node_modules && rm pnpm-lock.yaml && pnpm --ignore-workspace install",
