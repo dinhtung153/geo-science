@@ -13,3 +13,9 @@
     display: none !important;
   }
 }
+
+// Payload's rich text editor uses Georgia, which on Windows draws stacked Vietnamese accents
+// (ố, ế, ổ…) as a loose mark next to the letter. Use the admin's UI font, which supports them.
+.rich-text-lexical {
+  --font-serif: var(--font-body);
+}

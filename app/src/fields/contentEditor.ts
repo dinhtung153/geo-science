@@ -1,5 +1,6 @@
 import {
   BlocksFeature,
+  EXPERIMENTAL_TableFeature,
   FixedToolbarFeature,
   HeadingFeature,
   HorizontalRuleFeature,
@@ -11,8 +12,9 @@ import {
 
 import { Banner } from '../blocks/Banner/config'
 import { MediaBlock } from '../blocks/MediaBlock/config'
+import { ImportWordFeature } from '../features/importWord/server'
 
-/** Rich text editor for long-form content (products, services, projects) */
+/** Rich text editor for long-form content (products, services, projects), with tables and Word (.docx) import */
 export const contentEditor = lexicalEditor({
   features: ({ rootFeatures }) => [
     ...rootFeatures,
@@ -23,5 +25,7 @@ export const contentEditor = lexicalEditor({
     HorizontalRuleFeature(),
     UnorderedListFeature(),
     OrderedListFeature(),
+    EXPERIMENTAL_TableFeature(),
+    ImportWordFeature(),
   ],
 })
